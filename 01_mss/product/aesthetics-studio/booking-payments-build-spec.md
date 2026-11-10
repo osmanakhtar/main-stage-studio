@@ -1,7 +1,9 @@
 # Build spec: booking and Stripe deposits
 
-*Build spec, v0.1, 18 October 2026. **Status 21 Oct 2026:** slices 1 to 3 built on branch `booking-slice-1` (worktree
-`.worktrees/sp-booking-1`), not pushed; next is slice 4, blocked on B1 (Osman). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
+*Build spec, v0.1, 18 October 2026. **Status 10 Nov 2026:** slices 1 to 5 built, not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
+work is on `signed-docs-1` (worktree `.worktrees/sp-signed-docs-1`), which holds booking, signed documents and `main`
+together because they go live together at cutover. Next is slice 6 (messages and calendar). If
+Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet for import (9 Nov). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
 (`requirements-register.py`) and `booking-engine/booking-engine-plan.md` §3 to §9 inside the live platform, per D3
 (customer records and bookings in house, Faces replaced). Parent canon: `platform-design.md`. Repo:
 `~/workspace/studio-platform`, built in the sandbox first (SOP-PLAT-004, tenant Vera, Stripe test mode). Sits beside
@@ -273,8 +275,49 @@ diary must move without losing or doubling a booking (BKG-011).
    constant.
 4. **Stripe in the sandbox**: connect (B1), Payment Intents, the Payment Element, webhooks into `stripe_event`,
    refunds from policy, the nightly comparison; Stripe test cards including a 3D Secure one and a decline.
+   (**Built 10 Nov 2026**, commits 0cd5df9, 6fa54d0.) What landed: `src/modules/booking/stripe.ts` (REST client ported from
+   booking-engine, deposits taken not held, webhook check accepting any v1 signature), `payments.ts`, `pay-routes.ts`,
+   migration `017_payments.sql` (`payment`, `stripe_event`, `stripe` credential; its own migration because the
+   sandbox has 014). Settings, Payments: the owner pastes the restricted key, publishable key and webhook secret;
+   checked with Stripe, stored encrypted, test keys only in the sandbox. A hold's deposit is one PaymentIntent
+   (idempotent on the booking), described only as "Deposit", never the treatment (B6). `/pay/:tenant/:token` shows the
+   Payment Element; the webhook `/stripe/webhook/:tenant` confirms the booking in its own transaction, never steps a
+   payment back, answers 503 when it beats the platform's row (Stripe resends), and refunds in full and flags a
+   payment for a time taken meanwhile. Refunds from the diary booking page, owner only: the policy amount, or a set
+   amount with a reason; idempotent. Dashboard refunds and disputes are recorded and flagged. Nightly comparison in the
+   worker after 02:00, differences flagged once a day, never corrected. `npm run sandbox:hold` prints a pay link.
+   15 tests with a stand-in Stripe. `platform-facts.json` re-read for 013 to 017, with gaps G33 to G36 (erasure and
+   retention of bookings, payments and signed forms not built yet). **Not yet:** a real Stripe test-mode run with
+   the test cards (needs a test restricted key and `stripe listen`); kept card for no-shows (slice 7, B2).
 5. **Public booking page and self-serve manage**: the journey in section 8, the manage link, the requirement checks
-   on the server.
+   on the server. (**Built 10 Nov 2026**, commits 1ee487a, cd252eb.) What landed: `book-routes.ts` at
+   `/book/<tenant>` (picker: online treatments only, consultations first under "New here? Start with a consultation",
+   never pre-chosen) and `/book/<tenant>/<treatment key>` (the deep link, so PureMed's links read
+   `app.puremed.uk/book/puremed/<key>`): the rules' questions (`journey.ts` `questionsFor`: age, and "seen before" with
+   a no pointing to the consultation), a week of free online times, then name, email, mobile and the terms, then
+   `holdSlot` and `/pay`. The order is a sealed state carried step to step; no step loads without the earlier ones.
+   The person is matched on email (`findOrCreateByEmail`, as capture); a typed name or mobile is only added where the
+   record has none; a mobile on someone else's record stays there (`identifier.conflict`); an inactive person is
+   refused. The hold re-runs the rules on the record; a refusal says only "we need to talk to you"
+   (`booking.online_refused` names the rule for the clinic). The hold's snapshot terms must hash to the terms shown,
+   or the hold is released and the real terms shown (`booking.terms_agreed` records hash, rule ids and their
+   answers). Manage links: migration `018_booking_link.sql`, token signed with TOKEN_SECRET, only its hash stored,
+   lapses at the start, shown on "You're booked" (`booking.link_issued`). Cancel: any time before the start; the
+   refund is `refundDue`'s policy amount, done at once. Move: only while a cancellation would refund in full
+   (`onlineChange`), online rules, nothing overridable; the old link ends, a new one is issued. Per-IP limit and a
+   honeypot. 28 tests (`booking-public.test.ts`); full suite 457 pass; `make trace` 0 fail, 3 warn (`booking_link`
+   "no visible event write" is the same false positive as `diary_exception`). Viewport audit pass at 390 and 1440 on
+   the Vera sandbox (port 3451; the sandbox now has 016 to 018).
+   **Calls made here, for Osman to confirm:** (k) a refusal at the hold doesn't say which rule, but it still differs
+   from a success, so someone who types another person's email can learn that the record lacks a recent consultation,
+   or (on the terms page) that they pay in full after late cancellations; closing that needs an emailed code before
+   the details step; (l) an online move is allowed only while a cancellation would refund in full, unlimited times;
+   (m) the online cancel refunds the policy amount straight away with the client as actor (staff aren't asked);
+   (n) a person record is made at the details step even if they never pay (as capture does); (o) the tenant slug is
+   in the URL (`/book/puremed/<key>`), not the bare `/book/<key>` of section 8; (p) links use the browser's default
+   colour and every 15-minute start is shown, which makes a long time list on a phone.
+   **Before it ships:** G33 (erasure of bookings, links, payments and signed forms); a real Stripe test-mode run;
+   the confirmation email carrying the manage link (slice 6).
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
@@ -300,7 +343,7 @@ diary must move without losing or doubling a booking (BKG-011).
 
 | Id | Question | Recommendation | Who |
 |---|---|---|---|
-| B1 | How the platform reaches PureMed's Stripe | Stripe Connect, Standard account: the clinic owns it, no secret keys held, repeatable for the next clinic. Fallback: PureMed's restricted key stored encrypted like the Gmail token | Osman |
+| B1 | How the platform reaches PureMed's Stripe | **Decided 9 Nov 2026 (Osman): PureMed's restricted key**, stored encrypted like the Gmail token, so slice 4 is not held up by MSS's own Stripe platform verification. Connect Standard later, for the second clinic | Osman |
 | B2 | Deposit at booking only, or also keep the card for no-show fees (DPIA B8.8) | Deposit only to start; add the kept card if no-shows stay a problem | Nafisa |
 | B3 | Deposit per treatment, and whether consultations take one | From Nafisa's current Faces settings, unchanged at cutover | Nafisa |
 | B4 | Cancellation window and refund rule | Keep Faces' current policy at cutover; change later as a new config version | Nafisa |
@@ -321,7 +364,8 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Booking slice 4. In `~/workspace/.worktrees/sp-booking-1`, read this spec's sections 7 and 11 and get B1 from Osman
-(Stripe Connect Standard recommended), then build Stripe in the sandbox on top of `holdSlot` and `confirmHold`. Before
-that, or alongside: Osman confirms calls (a) to (j) in section 11 and ratifies `service/rule-trace.json`; before
-shipping, re-read `platform-facts.json` for migration 014 and add `booking.confirmed` to PureMed's workflows.
+Booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5 and
+signed documents 1 to 3 done), read this spec's sections 9 and 11 (slices 5 and 6) and signed documents slice 4:
+booking templates from care@ (confirmation with `ensureManageLink` from `links.ts`, reminders 7 days and 48 hours as
+scheduled actions, moved, cancelled, refunded), then the Google Calendar writer. Osman's calls (k) to (p) under
+slice 5 first. Before shipping anything: G33 and a real Stripe test-mode run with `npm run sandbox:hold`.
