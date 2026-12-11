@@ -364,8 +364,8 @@ diary must move without losing or doubling a booking (BKG-011).
    **Before it ships:** the confirmation email carrying the manage link (slice 6); Nafisa signs DPIA version 3 with
    B8.11 answered.
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
-   (**Messages built 11 Dec 2026**, commits 1cb0acf, 22020d3, facts 522fa63; migration `020_booking_messages.sql`.
-   The calendar writer is not started.) What landed: booking messages are service series on a new workflow trigger
+   (**Built 11 Dec 2026**: messages in 1cb0acf, 22020d3, facts 522fa63, migration `020_booking_messages.sql`;
+   the calendar writer in 7638b1e, facts 361dec3, migration `021_calendar_sync.sql`.) What landed: booking messages are service series on a new workflow trigger
    `{ "type": "booking", "on": confirmed | moved | cancelled | refunded }`, four per tenant (`booking-confirmed`:
    confirmation, then reminders 7 days and 2 days before; `booking-moved`: notice plus both reminders at the new
    time; `booking-cancelled`; `booking-refunded`, with the amount), templates 51 to 56. Started by
@@ -390,6 +390,22 @@ diary must move without losing or doubling a booking (BKG-011).
    refund email with no confirmation before it; (z) reminders ignore quiet hours (they fall at the appointment's
    own time of day). **Not yet:** the forms block in reminders and the signing link in the confirmation (signed
    documents slice 4); WhatsApp reminders; Nafisa approving PureMed's six templates.
+   **Calendar writer, 11 Dec 2026** (`src/modules/booking/calendar.ts`): every confirmed (or attended or no-show)
+   booking of an active person is an event in the clinic's Google Calendar, titled "First name: Appointment" (the
+   treatment's name only where `messages_name_treatment` is set, the same B8.6 switch as the messages), with the
+   time, the practitioner and a link back to the booking; nobody is invited, so Google emails no one. Only where
+   `booking.json` has `calendar.calendar_id` (Vera: `primary`; PureMed: not set yet, so nothing is written). A
+   booking event, erasure, inactive status or the test purge marks the booking's `calendar_sync` row in the same
+   transaction; the worker makes Google match, with the booking id as the Google event id (so retries can't
+   duplicate), a change counter so a change during a write isn't lost, back-off from 15 minutes to 6 hours, and
+   `calendar.sync_failed` once a day. The connect flow asks for `calendar.events` only where a calendar is set;
+   Settings says whether it was allowed. Part A, the DPIA footprint (changes it only for a tenant with a
+   calendar) and `platform-facts.json` describe it; SOP-PLAT-001 has the cutover steps. 7 tests
+   (`test/booking-calendar.test.ts`, a stand-in Google); full suite 490 pass. **Not run against real Google yet.**
+   **Calls made here:** (aa) a deleted event comes back the next time its booking changes (the platform is the
+   only writer); (bb) past appointments stay in the calendar until the client is erased or made inactive;
+   (cc) the title uses the client's first name only. **For Osman at cutover:** PureMed's calendar id, the Calendar
+   API enabled in the Google project, and care@ reconnected with the calendar ticked.
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
    rehearsal on a copy in the sandbox (made-up rows only).
@@ -435,9 +451,10 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Booking slice 6, the Google Calendar writer. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`,
-not pushed; booking slices 1 to 5, G33 and slice 6's messages done 11 Dec): read section 9 (Calendar) and the slice 6
-notes. Every confirmed booking is written to the clinic's Google Calendar with a link back, changed or removed with
-it; needs the `calendar.events` scope on care@'s connection (`src/modules/messaging/google.ts`), a reconnect in
-Settings, and a DPIA footprint change (what the event shows: name, and the treatment only if B8.6 allows). Then
-signed documents slice 4 (forms block in reminders, signing link in the confirmation). Osman's calls (k) to (z) open.
+Signed documents slice 4, then booking slice 7 or 8. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
+`signed-docs-1`, not pushed): booking slices 1 to 6 done (messages and the Google Calendar writer, 11 Dec), G33 closed.
+Next is signed documents slice 4 (`signed-documents-build-spec.md` section 4 and its resume prompt): the signing link
+in the booking confirmation, the forms block in the 7-day and 2-day reminders (unsigned: the link; signed: "your forms
+are done"), and the signed copy emailed with its PDF (D8). Then booking slice 8 (the forward diary import) before
+cutover. The calendar writer still needs a real Google run (SOP-PLAT-001, "Adding the calendar"). Osman's calls (k)
+to (cc) are open under slices 5 and 6.
