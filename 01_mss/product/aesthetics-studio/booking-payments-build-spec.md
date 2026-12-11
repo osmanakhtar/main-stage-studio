@@ -364,6 +364,32 @@ diary must move without losing or doubling a booking (BKG-011).
    **Before it ships:** the confirmation email carrying the manage link (slice 6); Nafisa signs DPIA version 3 with
    B8.11 answered.
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
+   (**Messages built 11 Dec 2026**, commits 1cb0acf, 22020d3, facts 522fa63; migration `020_booking_messages.sql`.
+   The calendar writer is not started.) What landed: booking messages are service series on a new workflow trigger
+   `{ "type": "booking", "on": confirmed | moved | cancelled | refunded }`, four per tenant (`booking-confirmed`:
+   confirmation, then reminders 7 days and 2 days before; `booking-moved`: notice plus both reminders at the new
+   time; `booking-cancelled`; `booking-refunded`, with the amount), templates 51 to 56. Started by
+   `src/modules/booking/messages.ts` `bookingEvent`, in the same transaction as `booking.confirmed` (staff booking
+   and paid hold), `booking.moved`, `booking.cancelled` and `payment.refunded`. A reminder step has
+   `before_start_hours` (booking series only) and is never scheduled once its time has passed. A move or
+   cancellation stops whatever was waiting for that booking; the worker also refuses any booking message whose
+   booking no longer matches (`BKG-MSG-CURRENT`: not confirmed, or moved). Merge fields `appointment_date`,
+   `appointment_time`, `practitioner_name`, `manage_url` (from `ensureManageLink`, only while the booking can
+   change), `deposit_amount`, `refund_amount`, publish-checked to booking templates only; `{{treatment_name}}` only
+   where `booking.json` sets `messages_name_treatment` (B8.6, absent on both tenants). The manage link is never
+   link-tracked, so its token is never stored (PureMed tracks all links). Migration 020: `enrolment.booking_id`,
+   one active enrolment per person, series and booking. Erasure and the test purge unlink it. Part A and the DPIA
+   footprint list booking messages on their own (they changed PureMed's footprint: a signed DPIA sees the change).
+   Vera: approved sandbox copy, series on; PureMed: [DRAFT] copy, unapproved, series paused. Console shows
+   reminders as "7 days before the appointment". 11 tests (`test/booking-messages.test.ts`); full suite 483 pass.
+   Sandbox run 11 Dec: a staff booking for 22 Dec sent "You're booked in for Tuesday 22 December" from Vera's
+   mailbox, and its manage link opened (200).
+   **Calls made here, for Osman to confirm:** (w) booking messages stop with C-12 (staff "stop care messages" for
+   a person), confirmations included; (x) a refund made in Stripe's own dashboard sends no refund email (it's
+   flagged for the clinic instead); (y) a deposit refunded because the time was taken while paying sends the
+   refund email with no confirmation before it; (z) reminders ignore quiet hours (they fall at the appointment's
+   own time of day). **Not yet:** the forms block in reminders and the signing link in the confirmation (signed
+   documents slice 4); WhatsApp reminders; Nafisa approving PureMed's six templates.
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
    rehearsal on a copy in the sandbox (made-up rows only).
@@ -409,8 +435,9 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5,
-signed documents 1 to 3 and G33 done, not pushed; Stripe test mode passed 11 Dec): slice 6 (sections 9 and 11,
-signed documents slice 4): booking messages from care@ (confirmation with `ensureManageLink` from
-`service/src/modules/booking/links.ts`; reminders 7 days and 48 hours before as scheduled actions; moved, cancelled,
-refunded), then the Google Calendar writer. Osman's calls (k) to (v) under slice 5 still open.
+Booking slice 6, the Google Calendar writer. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`,
+not pushed; booking slices 1 to 5, G33 and slice 6's messages done 11 Dec): read section 9 (Calendar) and the slice 6
+notes. Every confirmed booking is written to the clinic's Google Calendar with a link back, changed or removed with
+it; needs the `calendar.events` scope on care@'s connection (`src/modules/messaging/google.ts`), a reconnect in
+Settings, and a DPIA footprint change (what the event shows: name, and the treatment only if B8.6 allows). Then
+signed documents slice 4 (forms block in reminders, signing link in the confirmation). Osman's calls (k) to (z) open.
