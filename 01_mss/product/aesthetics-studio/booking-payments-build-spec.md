@@ -1,6 +1,6 @@
 # Build spec: booking and Stripe deposits
 
-*Build spec, v0.1, 18 October 2026. **Status 10 Nov 2026:** slices 1 to 5 built, not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
+*Build spec, v0.1, 18 October 2026. **Status 11 Dec 2026:** slices 1 to 5 built and G33 (erasure) closed, not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
 work is on `signed-docs-1` (worktree `.worktrees/sp-signed-docs-1`), which holds booking, signed documents and `main`
 together because they go live together at cutover. Next is slice 6 (messages and calendar). If
 Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet for import (9 Nov). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
@@ -330,8 +330,39 @@ diary must move without losing or doubling a booking (BKG-011).
    limited keys still start `rk_`. `stripe listen` signed in through the browser lapses within the hour: run it with
    `--api-key` and the sandbox's test secret key. Also passed on 11 Dec: 3D Secure (4000 0025 0000 3155: `requires_action`, then succeeded and confirmed); a decline
    (4000 0000 0000 0002: two `payment.failed`, nothing taken, retry offered); two online moves under CXL-001.
-   **Before it ships:** G33 (erasure of bookings, links, payments and signed forms); the confirmation email carrying
-   the manage link (slice 6).
+   **G33 closed, 11 Dec 2026** (db3f186, fcc0bfb, facts 04ff5ac; migration `019_erasure_bookings_documents.sql`):
+   an erasure request is refused while a confirmed booking or live hold is still to come. Someone with signed forms
+   is made inactive (D16) for the period in the new optional DPIA question **B8.11**, from their last signed visit
+   (refused until a signed DPIA answers it); `retain_until` is the later of that and the old notes' B10.2 period.
+   Inactive: open requests to sign cancelled, manage links deleted, bookings and payments kept with the record;
+   with B10.3 yes, the old notes go at once. Full erasure (request or end of retention): signed forms, requests,
+   links and unpaid bookings deleted; paid bookings and payments kept for the accounts against the nameless record,
+   with cancel, refund and override reasons (the snapshot's) replaced by "Removed at erasure". The database
+   allows deleting a signed form, or changing a snapshot, only once the person is erased. PDFs go through a
+   `file_removal` queue the worker drains after commit, deleting every Spaces version; failures write
+   `file.remove_failed` and show at `GET /admin/:tenant/file-removals` (SOP-PLAT-001), with no alert (G38). The
+   test-data purge now takes bookings, payments, requests and forms. 10 tests in `test/erasure-bookings.test.ts`;
+   full suite 472 pass. Data-protection review run: two must-fix items (snapshot override reasons; silent file
+   removal failures) fixed; Part A reworded to say kept payments are still personal data (via Stripe), new gaps
+   G37 (typed reasons stay in the activity log) and G38.
+   **Calls made here, for Osman to confirm:** (q) on a full erasure, payments and the bookings they were for are
+   kept against the nameless record, **not** by making the person inactive as slice 9 below says, because
+   inactive keeps name, email and mobile, which the accounts don't need (the review's option b: keep only the
+   payment and minimise the booking, is the stricter alternative); (r) an erasure request is refused while an
+   appointment is still to come, rather than cancelling it; (s) B8.11 is a new optional "Planned" question in
+   PureMed's extras: if Nafisa signs without answering it, every erasure request from someone who signed a form is
+   refused (the review suggests making it required, or gating signing on it); (t) an inactive person keeps unpaid
+   bookings and payments for the forms period too (the review asks whether only forms, notes and safety contact
+   should stay); (u) the Spaces key needs the delete right, reversing signed-documents spec S1 ("key unable to
+   delete"): or a separate delete-only key for removal; (v) B10.2 answers marked adviser or unknown no longer
+   count as a period. **For the adviser:** whether signed forms may be kept after an erasure request (D16 says
+   "adviser still to confirm"; the code always keeps them); which question governs Faces documents when they land
+   in `clinical_document` (source `faces`): B10.3 or B8.11. **Also open from the review:** `erase()` is still
+   exported and skips both refusals (tests only); `addPaper` can race an erasure (narrow); a refund on an erased
+   person's kept booking writes a new typed reason; the diary shows erased people's kept bookings as "(no name)";
+   `service/data-protection.json` still covers none of the 013 to 019 tables.
+   **Before it ships:** the confirmation email carrying the manage link (slice 6); Nafisa signs DPIA version 3 with
+   B8.11 answered.
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
@@ -378,10 +409,8 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-G33, then booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5
-and signed documents 1 to 3 done, Stripe test mode passed 11 Dec), first close G33 in
-`service/src/dp/platform-facts.json`: erasure and inactive retirement (`src/modules/people/people.ts`) must cover
-`booking`, `booking_link`, `payment`, `signing_request` and `clinical_document` (and its PDF in the file store),
-keeping what the payment record and clinical retention require and saying so in the facts; tests; re-read the facts.
-Then slice 6 (sections 9 and 11, signed documents slice 4): booking messages from care@ with `ensureManageLink`,
-reminders as scheduled actions, then the Google Calendar writer. Osman's calls (k) to (p) under slice 5 still open.
+Booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5,
+signed documents 1 to 3 and G33 done, not pushed; Stripe test mode passed 11 Dec): slice 6 (sections 9 and 11,
+signed documents slice 4): booking messages from care@ (confirmation with `ensureManageLink` from
+`service/src/modules/booking/links.ts`; reminders 7 days and 48 hours before as scheduled actions; moved, cancelled,
+refunded), then the Google Calendar writer. Osman's calls (k) to (v) under slice 5 still open.
