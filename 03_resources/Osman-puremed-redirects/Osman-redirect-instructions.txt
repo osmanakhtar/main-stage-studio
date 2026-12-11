@@ -1,0 +1,52 @@
+PUREMED: REDIRECTS FOR OSMAN
+Prepared 22 Nov 2026
+Site: puremed.uk (served by nginx; DNS points to 159.65.19.91, with a cache in front)
+
+WHY WE NEED THIS
+In 2022 the old puremed.uk (WordPress) had its own page for each treatment and topic. Google ranked them. In 2022 the site got about 200 Google clicks in 28 days. Today it gets about 50 clicks in 16 months.
+When the site was rebuilt, those old addresses were deleted without redirects. I tested all 62 old pages that the Wayback Machine (the internet archive) recorded: 57 return "404 not found" today. Google then drops them, and whatever ranking they earned is lost.
+A redirect tells Google "this page moved here", so some of that value passes to the new page. This is the cheapest SEO fix we have.
+
+WHAT TO DO (4 steps)
+
+STEP 1: Add the old-address rules
+File: puremed-redirects.nginx.conf (same folder as this note)
+It holds 186 lines (93 old addresses, each with and without a trailing slash).
+- 84 old addresses redirect permanently (301) to the closest live page.
+- 9 old addresses return 410 Gone. These had no equivalent (weight loss articles, semi-permanent makeup, practitioner training, fat/liposuction tags). 410 tells Google to forget them.
+Where to put it: inside the server { } block that serves puremed.uk on https, then reload nginx (nginx -t, then nginx -s reload).
+If the site is not running on a server you control (for example it sits behind DigitalOcean App Platform or a CDN that handles routing), use puremed-redirect-map.csv instead. It has the same list as old_path, action, new_path, reason, and can be loaded into whatever redirect tool is used.
+Important: do NOT send every old address to the home page. Google treats that as a soft 404 and ignores it. Send each one to the matching page, as in the file.
+The treatment redirects end in #section (for example /treatments/#anti-wrinkle). That takes visitors straight to the right section. Google uses the page, not the #section, so nothing is lost.
+
+STEP 2: Two small fixes on the live site
+a) Two addresses serve the same site. https://puremed.uk/ and https://www.puremed.uk/ both return 200. The canonical tags, the sitemap and Search Console all use puremed.uk without www. Please make www.puremed.uk redirect permanently (301) to https://puremed.uk, keeping the path. (Confirm with Nafisa that she is happy for the public address to be without www.)
+b) A redirect chain. Requesting https://puremed.uk/treatments (no trailing slash) returns 301 to http://puremed.uk/treatments/ (http, not https), which then redirects again to https. It should go straight to https://puremed.uk/treatments/. This usually means nginx is behind a proxy and needs: absolute_redirect off; (or the correct scheme passed on from the proxy). The same applies to every page without a trailing slash.
+
+STEP 3: Test (takes a few minutes)
+Run this and check the status codes. Every line should show 301 (or 410 where marked) and the correct Location:
+  curl -sI https://puremed.uk/botox-milton-keynes/ | grep -iE "^(HTTP|location)"
+Expected: 301 and Location: https://puremed.uk/treatments/#anti-wrinkle
+Quick test of everything (reads the CSV and prints old path, status, where it goes):
+  tail -n +2 puremed-redirect-map.csv | cut -d, -f1 | while read p; do echo "$p $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://puremed.uk$p")"; done
+Also check the real pages still work: /, /treatments/, /blog/, /consultation/, /sitemap.xml must stay 200.
+I (Claude) will re-run the full test from my side when you tell me it is live, and will report anything that is wrong.
+
+STEP 4: Sitemap tidy (optional but helpful)
+/sitemap.xml currently has no lastmod (last changed) dates. If the build tool can add them, please do. It helps Google see which pages are fresh.
+
+THINGS TO CONFIRM WITH NAFISA BEFORE GOING LIVE
+1. /semi-permanent-makeup-lulu-ink/ and /facial-aesthetics-training/ are set to 410 Gone. If either service is still offered, tell me and I will map them to the right page instead.
+2. The old pricing page (/pricing-final) goes to /treatments/. If a pricing page is planned, we can point it there later.
+
+WHAT NOT TO TOUCH
+- Do not delete any TXT records on the puremed.uk domain at 123-reg. One of them proves ownership to Google Search Console.
+- Do not remove /booking-preview.html from robots.txt. It is blocked on purpose.
+
+LATER (not part of this job)
+Each treatment will get its own full page. When that happens, change that treatment's redirects from /treatments/#section to the new page. I will keep the list so it is a quick edit.
+
+FILES IN THIS FOLDER
+Osman-redirect-instructions.txt   this note
+puremed-redirects.nginx.conf      nginx rules
+puremed-redirect-map.csv          same list for any other tool or for checking by eye

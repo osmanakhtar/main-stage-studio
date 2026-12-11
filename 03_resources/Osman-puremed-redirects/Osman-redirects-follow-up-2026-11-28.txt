@@ -1,0 +1,371 @@
+PUREMED REDIRECTS: WHAT STILL NEEDS DOING
+For Osman, 28 Nov 2026
+
+Hi Osman,
+
+I tested the live site today. The sitemap dates are done, thank you.
+The redirects are not working the way Google needs yet. Everything you need
+is in this note, including the full list of rules at the bottom.
+It should take about 30 minutes.
+
+
+WHAT IS WRONG TODAY
+-------------------
+1. Old addresses (for example /botox-milton-keynes/) show a small
+   "This page has moved" page that answers "200 OK" and then forwards the
+   browser. Google needs a real "301 Moved Permanently" from the server.
+2. Eight old addresses that should answer "410 Gone" answer "404 Not Found".
+3. www.puremed.uk and puremed.uk both show the full site. Google sees two
+   copies (Search Console flagged this on 26 Nov). Nafisa has confirmed the
+   public address is puremed.uk without www.
+4. Addresses without a slash at the end (for example /treatments) go to
+   http:// first, then to https://. Two hops instead of one.
+
+
+WHY IT HAPPENED
+---------------
+The redirects were added in Astro (the "redirects" section of
+astro.config.mjs). On a static site, Astro cannot send a real 301. It can
+only make these "This page has moved" pages. A real 301 has to come from
+nginx on the server. I checked with the cache bypassed and the server
+itself is sending these pages, so it is not a cache problem.
+
+
+WHAT YOU NEED
+-------------
+SSH access with sudo to the server at 159.65.19.91 (DigitalOcean), and
+access to the website code to remove the Astro redirects.
+
+
+STEP 1: FIND THE NGINX FILE AND BACK IT UP
+------------------------------------------
+Log in to the server and run:
+
+  sudo grep -rl "puremed" /etc/nginx/
+
+It will show a file such as /etc/nginx/sites-available/puremed.uk or
+/etc/nginx/conf.d/puremed.conf. The steps below use the first one; use
+whichever path you get.
+
+Make a backup first:
+
+  sudo cp /etc/nginx/sites-available/puremed.uk ~/puremed.uk.backup-2026-11-28
+
+Open it:
+
+  sudo nano /etc/nginx/sites-available/puremed.uk
+
+Find the server { } block that has "listen 443" and the server_name line
+for puremed.uk. That is the https block. Steps 2 to 4 all happen there.
+
+
+STEP 2: SEND WWW TO THE ADDRESS WITHOUT WWW
+-------------------------------------------
+a) In the https block, change the server_name line to only:
+
+     server_name puremed.uk;
+
+b) Add this new block ABOVE the https block. Copy the two ssl_certificate
+   lines from the https block so the paths are the same:
+
+     server {
+         listen 443 ssl http2;
+         server_name www.puremed.uk;
+         ssl_certificate     /SAME/PATH/AS/MAIN/BLOCK/fullchain.pem;
+         ssl_certificate_key /SAME/PATH/AS/MAIN/BLOCK/privkey.pem;
+         return 301 https://puremed.uk$request_uri;
+     }
+
+c) In the http (port 80) block, make sure the redirect line is:
+
+     return 301 https://puremed.uk$request_uri;
+
+   so http://www.puremed.uk goes straight to https://puremed.uk in one hop.
+
+The certificate must cover www.puremed.uk. Check with:
+
+  sudo certbot certificates
+
+
+STEP 3: STOP THE HTTP HOP ON ADDRESSES WITHOUT A SLASH
+------------------------------------------------------
+Inside the https block, add this line:
+
+  absolute_redirect off;
+
+
+STEP 4: ADD THE OLD-ADDRESS RULES
+---------------------------------
+Copy every line in the "RULES TO PASTE" section at the bottom of this note.
+Paste them inside the https block, above any "location / { ... }" block.
+
+"location =" means an exact match only, so these rules cannot affect any
+real page. Each old address is listed twice: with and without the slash.
+
+
+STEP 5: TEST AND RELOAD NGINX
+-----------------------------
+  sudo nginx -t
+
+It must say "syntax is ok" and "test is successful". If not, it gives the
+line number of the problem. Fix it, or put the backup back:
+
+  sudo cp ~/puremed.uk.backup-2026-11-28 /etc/nginx/sites-available/puremed.uk
+
+When the test passes:
+
+  sudo systemctl reload nginx
+
+A reload does not take the site down.
+
+
+STEP 6: REMOVE THE REDIRECTS FROM ASTRO
+---------------------------------------
+In the website code, open astro.config.mjs and delete the whole
+"redirects: { ... }" section. If any old address was added as its own page
+in src/pages/, delete those files too. Rebuild and deploy as usual.
+
+If these stay in, the build keeps making the "This page has moved" pages.
+
+
+STEP 7: CLEAR THE CACHE
+-----------------------
+There is a cache in front of the site holding pages for several days.
+After Steps 5 and 6, clear it so Google sees the new answers straight away.
+If you are not sure what the cache is or how to clear it, tell me what
+software it is and I will find the command.
+
+
+STEP 8: CHECK IT WORKED
+-----------------------
+Run these in Terminal on any Mac or Linux machine.
+
+  curl -sI https://puremed.uk/botox-milton-keynes/ | grep -iE "^(HTTP|location)"
+    Expect: HTTP/2 301
+            location: https://puremed.uk/treatments/#anti-wrinkle
+
+  curl -sI https://puremed.uk/botox-milton-keynes | grep -iE "^(HTTP|location)"
+    Expect: the same, 301 to the same address
+
+  curl -sI https://puremed.uk/semi-permanent-makeup-lulu-ink/ | head -1
+    Expect: HTTP/2 410
+
+  curl -sI https://puremed.uk/facial-aesthetics-training/ | grep -iE "^(HTTP|location)"
+    Expect: HTTP/2 301
+            location: https://puremed.uk/consultation/
+
+  curl -sI https://www.puremed.uk/blog/ | grep -iE "^(HTTP|location)"
+    Expect: HTTP/2 301
+            location: https://puremed.uk/blog/
+
+  curl -sI https://puremed.uk/treatments | grep -iE "^(HTTP|location)"
+    Expect: HTTP/2 301, and the location must NOT start with http://
+
+  for p in / /treatments/ /blog/ /consultation/ /sitemap.xml; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://puremed.uk$p)"; done
+    Expect: every line ends in 200 (real pages still work)
+
+If an old address still shows 200, the cache still has the old page.
+Clear it again and re-test.
+
+When it is done, send me a message and I will test all 93 old addresses
+from my side and tell you if anything is still wrong.
+
+If you cannot edit nginx on this server (for example a hosting platform
+manages it), tell me which platform it is and I will send the same list in
+the format that platform needs. Please do not add more Astro pages to fix
+it; that brings back the same problem.
+
+Thanks!
+
+
+========================================================================
+RULES TO PASTE (Step 4)
+85 old addresses go to 301, 8 go to 410. Each listed with and without "/".
+========================================================================
+
+location = "/anti-ageing-treatment" { return 301 https://puremed.uk/treatments/; }
+location = "/anti-ageing-treatment/" { return 301 https://puremed.uk/treatments/; }
+location = "/anti-ageing" { return 301 https://puremed.uk/treatments/; }
+location = "/anti-ageing/" { return 301 https://puremed.uk/treatments/; }
+location = "/anti-wrinkle-treatments" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/anti-wrinkle-treatments/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/botox-milton-keynes" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/botox-milton-keynes/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/botox-frequently-asked-questions" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/botox-frequently-asked-questions/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/how-to-be-a-botox-babe" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/how-to-be-a-botox-babe/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/dermal-fillers-safety" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/dermal-fillers-safety/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/dermal-fillers-or-facial-fat-grafting" { return 301 https://puremed.uk/blog/the-2026-guide-to-regenerative-aesthetics-beyond-dermal-fillers/; }
+location = "/dermal-fillers-or-facial-fat-grafting/" { return 301 https://puremed.uk/blog/the-2026-guide-to-regenerative-aesthetics-beyond-dermal-fillers/; }
+location = "/collagen-boost-facial" { return 301 https://puremed.uk/blog/blog-collagen-stimulating-treatments/; }
+location = "/collagen-boost-facial/" { return 301 https://puremed.uk/blog/blog-collagen-stimulating-treatments/; }
+location = "/dermaplaning" { return 301 https://puremed.uk/treatments/#dermaplaning; }
+location = "/dermaplaning/" { return 301 https://puremed.uk/treatments/#dermaplaning; }
+location = "/dermaplaning-milton-keynes" { return 301 https://puremed.uk/treatments/#dermaplaning; }
+location = "/dermaplaning-milton-keynes/" { return 301 https://puremed.uk/treatments/#dermaplaning; }
+location = "/fractional-resurfacing-in-milton-keynes" { return 301 https://puremed.uk/treatments/#co2-laser-resurfacing; }
+location = "/fractional-resurfacing-in-milton-keynes/" { return 301 https://puremed.uk/treatments/#co2-laser-resurfacing; }
+location = "/microneedling" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/microneedling/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/microneedling-milton-keynes" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/microneedling-milton-keynes/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/puremed-radio-frequency-microneedling" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/puremed-radio-frequency-microneedling/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/wow-fusion" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/wow-fusion/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/wow-fusion-milton-keynes-2" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/wow-fusion-milton-keynes-2/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/skin-tightening" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/skin-tightening/" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/skin-boosters-nctf135" { return 301 https://puremed.uk/treatments/#skin-boosters; }
+location = "/skin-boosters-nctf135/" { return 301 https://puremed.uk/treatments/#skin-boosters; }
+location = "/fat-dissolving" { return 301 https://puremed.uk/treatments/#body-sculpting; }
+location = "/fat-dissolving/" { return 301 https://puremed.uk/treatments/#body-sculpting; }
+location = "/what-are-the-benefits-of-a-liquid-facelift" { return 301 https://puremed.uk/treatments/#liquid-facelift; }
+location = "/what-are-the-benefits-of-a-liquid-facelift/" { return 301 https://puremed.uk/treatments/#liquid-facelift; }
+location = "/skin-treatments" { return 301 https://puremed.uk/treatments/; }
+location = "/skin-treatments/" { return 301 https://puremed.uk/treatments/; }
+location = "/skin-care-at-puremed-aesthetics" { return 301 https://puremed.uk/treatments/; }
+location = "/skin-care-at-puremed-aesthetics/" { return 301 https://puremed.uk/treatments/; }
+location = "/puremed-aesthetics-skincare" { return 301 https://puremed.uk/treatments/; }
+location = "/puremed-aesthetics-skincare/" { return 301 https://puremed.uk/treatments/; }
+location = "/skincareandmakeup" { return 301 https://puremed.uk/treatments/; }
+location = "/skincareandmakeup/" { return 301 https://puremed.uk/treatments/; }
+location = "/gallery1" { return 301 https://puremed.uk/treatments/; }
+location = "/gallery1/" { return 301 https://puremed.uk/treatments/; }
+location = "/treatment-videos" { return 301 https://puremed.uk/treatments/; }
+location = "/treatment-videos/" { return 301 https://puremed.uk/treatments/; }
+location = "/pricing-final" { return 301 https://puremed.uk/treatments/; }
+location = "/pricing-final/" { return 301 https://puremed.uk/treatments/; }
+location = "/black-friday-deals-facials" { return 301 https://puremed.uk/treatments/; }
+location = "/black-friday-deals-facials/" { return 301 https://puremed.uk/treatments/; }
+location = "/mens-facial-aesthetics" { return 301 https://puremed.uk/blog/blog-mens-under-eye-refresh/; }
+location = "/mens-facial-aesthetics/" { return 301 https://puremed.uk/blog/blog-mens-under-eye-refresh/; }
+location = "/the-number-one-ingredient-you-need-in-your-skin-care" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/the-number-one-ingredient-you-need-in-your-skin-care/" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/5-reasons-why-you-need-to-use-sunblock-daily" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/5-reasons-why-you-need-to-use-sunblock-daily/" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/about" { return 301 https://puremed.uk/; }
+location = "/about/" { return 301 https://puremed.uk/; }
+location = "/about-2" { return 301 https://puremed.uk/; }
+location = "/about-2/" { return 301 https://puremed.uk/; }
+location = "/contact-us" { return 301 https://puremed.uk/consultation/; }
+location = "/contact-us/" { return 301 https://puremed.uk/consultation/; }
+location = "/contact" { return 301 https://puremed.uk/consultation/; }
+location = "/contact/" { return 301 https://puremed.uk/consultation/; }
+location = "/puremed-consultation" { return 301 https://puremed.uk/consultation/; }
+location = "/puremed-consultation/" { return 301 https://puremed.uk/consultation/; }
+location = "/puremed-confirmation-page" { return 301 https://puremed.uk/consultation/; }
+location = "/puremed-confirmation-page/" { return 301 https://puremed.uk/consultation/; }
+location = "/privacy" { return 301 https://puremed.uk/privacy-policy/; }
+location = "/privacy/" { return 301 https://puremed.uk/privacy-policy/; }
+location = "/blog/aesthetic-treatments-for-natural-looking-results" { return 301 https://puremed.uk/blog/blog-preventative-vs-corrective-injections/; }
+location = "/blog/aesthetic-treatments-for-natural-looking-results/" { return 301 https://puremed.uk/blog/blog-preventative-vs-corrective-injections/; }
+location = "/blog/everything-you-need-to-know-about-laser-lift-for-natural-skin-tightening" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/blog/everything-you-need-to-know-about-laser-lift-for-natural-skin-tightening/" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/blog/how-lifestyle-affects-your-skin" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/how-lifestyle-affects-your-skin/" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/how-to-get-rid-of-sagging-skin-without-surgery-in-winslow-the-ultimate-guide" { return 301 https://puremed.uk/blog/blog-sculptra-lift-sagging-skin/; }
+location = "/blog/how-to-get-rid-of-sagging-skin-without-surgery-in-winslow-the-ultimate-guide/" { return 301 https://puremed.uk/blog/blog-sculptra-lift-sagging-skin/; }
+location = "/blog/is-it-normal-to-bruise-after-fillers-common-questions-answered" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/blog/is-it-normal-to-bruise-after-fillers-common-questions-answered/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/blog/microneedling-vs-endolift-which-is-better-for-skin-lifting-and-lower-face-ageing" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/blog/microneedling-vs-endolift-which-is-better-for-skin-lifting-and-lower-face-ageing/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/blog/post-summer-reset" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/post-summer-reset/" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/skin-boosters-vs-polynucleotides-which-treatment-is-right-for-you" { return 301 https://puremed.uk/blog/blog-skin-boosters-polynucleotides/; }
+location = "/blog/skin-boosters-vs-polynucleotides-which-treatment-is-right-for-you/" { return 301 https://puremed.uk/blog/blog-skin-boosters-polynucleotides/; }
+location = "/blog/top-10-skincare-mistakes-that-are-ageing-your-skin-(and-how-to-fix-them)" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/top-10-skincare-mistakes-that-are-ageing-your-skin-(and-how-to-fix-them)/" { return 301 https://puremed.uk/blog/the-ultimate-guide-to-achieving-glowing-skin/; }
+location = "/blog/what-are-polynucleotides-and-how-do-they-improve-skin" { return 301 https://puremed.uk/blog/blog-polynucleotide-salmon-dna/; }
+location = "/blog/what-are-polynucleotides-and-how-do-they-improve-skin/" { return 301 https://puremed.uk/blog/blog-polynucleotide-salmon-dna/; }
+location = "/blog/when-is-the-best-time-to-start-skin-tightening-and-anti-ageing-treatments" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/blog/when-is-the-best-time-to-start-skin-tightening-and-anti-ageing-treatments/" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/blog/why-choosing-a-medically-trained-professional-for-aesthetic-treatments-matters" { return 301 https://puremed.uk/blog/how-to-choose-the-right-skin-treatment-in-winslow/; }
+location = "/blog/why-choosing-a-medically-trained-professional-for-aesthetic-treatments-matters/" { return 301 https://puremed.uk/blog/how-to-choose-the-right-skin-treatment-in-winslow/; }
+location = "/blog/why-my-clients-are-calling-endolift-a-mini-miracle" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/blog/why-my-clients-are-calling-endolift-a-mini-miracle/" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/blog/why-september-is-the-best-time-to-start-anti-ageing-treatments" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/blog/why-september-is-the-best-time-to-start-anti-ageing-treatments/" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/blog/why-spring-is-the-best-time-to-start-skin-tightening-treatments" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/blog/why-spring-is-the-best-time-to-start-skin-tightening-treatments/" { return 301 https://puremed.uk/blog/what-is-the-best-aesthetic-treatment-for-ageing-skin/; }
+location = "/author/nafisa_m" { return 301 https://puremed.uk/blog/; }
+location = "/author/nafisa_m/" { return 301 https://puremed.uk/blog/; }
+location = "/category/botox" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/category/botox/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/category/dermal-fillers" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/category/dermal-fillers/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/category/facial-aesthetics" { return 301 https://puremed.uk/blog/; }
+location = "/category/facial-aesthetics/" { return 301 https://puremed.uk/blog/; }
+location = "/category/microneedling" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/category/microneedling/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/category/skin-care" { return 301 https://puremed.uk/blog/; }
+location = "/category/skin-care/" { return 301 https://puremed.uk/blog/; }
+location = "/category/skin-cosmetics" { return 301 https://puremed.uk/blog/; }
+location = "/category/skin-cosmetics/" { return 301 https://puremed.uk/blog/; }
+location = "/category/skin-tightening" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/category/skin-tightening/" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/category/sunscreen" { return 301 https://puremed.uk/blog/; }
+location = "/category/sunscreen/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/anti-wrinkle-injections" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/anti-wrinkle-injections/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/anti-wrinkle-treatment" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/anti-wrinkle-treatment/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botox" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botox/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botox-babe" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botox-babe/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botulinum-toxin" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/botulinum-toxin/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/how-to-remove-wrinkles" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/how-to-remove-wrinkles/" { return 301 https://puremed.uk/treatments/#anti-wrinkle; }
+location = "/tag/dermal-fillers" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/dermal-fillers/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/are-dermal-fillers-safe" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/are-dermal-fillers-safe/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/how-safe-are-dermal-fillers" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/how-safe-are-dermal-fillers/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/what-are-dermal-fillers" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/what-are-dermal-fillers/" { return 301 https://puremed.uk/blog/blog-anti-wrinkle-vs-fillers/; }
+location = "/tag/microneedling" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/microneedling/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/morpheus8" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/morpheus8/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/morpheus8-milton-keynes" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/morpheus8-milton-keynes/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/radiofrequency-skin-tightening" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/radiofrequency-skin-tightening/" { return 301 https://puremed.uk/treatments/#rf-microneedling; }
+location = "/tag/skin-tightening-milton-keynes" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/tag/skin-tightening-milton-keynes/" { return 301 https://puremed.uk/treatments/#laser-lift; }
+location = "/tag/skin-cosmetics" { return 301 https://puremed.uk/blog/; }
+location = "/tag/skin-cosmetics/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/sunscreen" { return 301 https://puremed.uk/blog/; }
+location = "/tag/sunscreen/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/arbonne-sunblock" { return 301 https://puremed.uk/blog/; }
+location = "/tag/arbonne-sunblock/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/best-suncream" { return 301 https://puremed.uk/blog/; }
+location = "/tag/best-suncream/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/how-does-suncream-protect-me" { return 301 https://puremed.uk/blog/; }
+location = "/tag/how-does-suncream-protect-me/" { return 301 https://puremed.uk/blog/; }
+location = "/tag/how-does-sunscreen-work" { return 301 https://puremed.uk/blog/; }
+location = "/tag/how-does-sunscreen-work/" { return 301 https://puremed.uk/blog/; }
+location = "/how-to-lose-weight-and-build-muscle" { return 410; }
+location = "/how-to-lose-weight-and-build-muscle/" { return 410; }
+location = "/how-to-lose-weight-without-going-to-the-gym" { return 410; }
+location = "/how-to-lose-weight-without-going-to-the-gym/" { return 410; }
+location = "/semi-permanent-makeup-lulu-ink" { return 410; }
+location = "/semi-permanent-makeup-lulu-ink/" { return 410; }
+location = "/facial-aesthetics-training" { return 301 https://puremed.uk/consultation/; }
+location = "/facial-aesthetics-training/" { return 301 https://puremed.uk/consultation/; }
+location = "/category/fat-burning" { return 410; }
+location = "/category/fat-burning/" { return 410; }
+location = "/category/muscle-toning" { return 410; }
+location = "/category/muscle-toning/" { return 410; }
+location = "/tag/fat-graft" { return 410; }
+location = "/tag/fat-graft/" { return 410; }
+location = "/tag/lipomodelling" { return 410; }
+location = "/tag/lipomodelling/" { return 410; }
+location = "/tag/liposuction" { return 410; }
+location = "/tag/liposuction/" { return 410; }

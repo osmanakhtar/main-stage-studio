@@ -1,0 +1,50 @@
+CLOUDWAYS SUPPORT TICKET: custom nginx rules for puremed.uk
+Prepared 30 Nov 2026. Paste the message below into Cloudways live chat or a ticket,
+and attach puremed-redirects.nginx.conf (same folder).
+
+------------------------------------------------------------------------
+Subject: Custom nginx rules for app puremed-staging (server 1634277, app 6675729)
+
+Hi,
+
+Please add the following to the nginx configuration for the application
+puremed-staging (server ID 1634277, app ID 6675729), domains puremed.uk and
+www.puremed.uk. It is a static site; we cannot edit nginx ourselves and our
+.htaccess rules never run (nginx answers missing paths without passing them
+to Apache, we tested this).
+
+1. Permanent redirect from www to the bare domain, keeping the path, in one hop:
+   https://www.puremed.uk/<path>  ->  301  https://puremed.uk/<path>
+   http://www.puremed.uk/<path>   ->  301  https://puremed.uk/<path>
+   (puremed.uk is the primary domain. The SSL certificate already covers both names.)
+
+2. Trailing-slash redirects currently go to http:// first. For example
+   https://puremed.uk/treatments returns 301 to http://puremed.uk/treatments/
+   and then redirects again to https. Please set
+       absolute_redirect off;
+   (or pass the https scheme through) so it goes straight to /treatments/ on https.
+
+3. The 186 exact-match rules in the attached file, inside the https server block
+   for puremed.uk. They are all "location = ..." exact matches (old addresses from
+   a previous website), each returning 301 to a page on the same domain or 410.
+   They do not affect any existing page.
+
+Afterwards please purge Varnish for the app. Responses for redirects are
+currently cached for several days.
+
+Thank you.
+------------------------------------------------------------------------
+
+AFTER CLOUDWAYS CONFIRMS
+Tell Claude. It will then:
+- re-run the full check (all 93 old addresses, with and without the slash,
+  plus www, /treatments and the real pages)
+- only once real 301s are confirmed, remove the 84 WordPress-era stub pages
+  from site/src/data/redirects.json (step 6 of the 28 Nov note) and redeploy.
+  Removing them before then would turn working forwards into 404s.
+
+IF CLOUDWAYS WILL NOT ADD CUSTOM NGINX RULES
+Next option is Cloudflare in front of the site (free plan): Bulk Redirects give
+real 301s, www and https are handled at the edge. It needs the puremed.uk
+nameservers moved from 123-reg to Cloudflare with every existing DNS record
+copied (mail, Search Console TXT, app.puremed.uk), so it is a bigger change.
