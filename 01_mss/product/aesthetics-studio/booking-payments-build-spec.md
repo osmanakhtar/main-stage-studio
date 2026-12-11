@@ -316,8 +316,21 @@ diary must move without losing or doubling a booking (BKG-011).
    (n) a person record is made at the details step even if they never pay (as capture does); (o) the tenant slug is
    in the URL (`/book/puremed/<key>`), not the bare `/book/<key>` of section 8; (p) links use the browser's default
    colour and every 15-minute start is shown, which makes a long time list on a phone.
-   **Before it ships:** G33 (erasure of bookings, links, payments and signed forms); a real Stripe test-mode run;
-   the confirmation email carrying the manage link (slice 6).
+   **UI and UX pass, 10 Dec 2026** (51edcb4, 3329897): one day's times at a time from a week strip, grouped morning,
+   afternoon and evening, opening on the first week with a free time; a progress bar sized to the treatment's steps;
+   due-now and at-the-clinic summary; focusable error summaries; submit feedback; focus rings in the clinic's colour.
+   A double tap on the details step now goes to the same payment page instead of refusing the time as taken. The
+   journey state, terms and pay link lapse on the server's clock (they had used the machine clock).
+   **Real Stripe test-mode run, 10 and 11 Dec 2026** (Vera sandbox, Stripe sandbox "mss sandbox", key made with
+   PaymentIntents and Refunds Write, prefix `rk_test_`): a £50 deposit paid with 4242, confirmed by
+   `payment_intent.succeeded`; a refund made in Stripe's dashboard recorded and flagged, the booking left confirmed;
+   an online cancel refunded £50 under CXL-001 and the link used up. Found and fixed (c44f65c): a refund
+   Stripe finishes at once wrote no `payment.refunded`. Notes for go-live: Stripe now calls restricted keys
+   "secret keys" with chosen permissions; Nafisa picks **Sharing with a third-party service** when making PureMed's;
+   limited keys still start `rk_`. `stripe listen` signed in through the browser lapses within the hour: run it with
+   `--api-key` and the sandbox's test secret key. Not yet tried: 3D Secure (4000 0025 0000 3155) and a decline.
+   **Before it ships:** G33 (erasure of bookings, links, payments and signed forms); the confirmation email carrying
+   the manage link (slice 6).
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
