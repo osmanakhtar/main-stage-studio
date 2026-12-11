@@ -328,7 +328,8 @@ diary must move without losing or doubling a booking (BKG-011).
    Stripe finishes at once wrote no `payment.refunded`. Notes for go-live: Stripe now calls restricted keys
    "secret keys" with chosen permissions; Nafisa picks **Sharing with a third-party service** when making PureMed's;
    limited keys still start `rk_`. `stripe listen` signed in through the browser lapses within the hour: run it with
-   `--api-key` and the sandbox's test secret key. Not yet tried: 3D Secure (4000 0025 0000 3155) and a decline.
+   `--api-key` and the sandbox's test secret key. Also passed on 11 Dec: 3D Secure (4000 0025 0000 3155: `requires_action`, then succeeded and confirmed); a decline
+   (4000 0000 0000 0002: two `payment.failed`, nothing taken, retry offered); two online moves under CXL-001.
    **Before it ships:** G33 (erasure of bookings, links, payments and signed forms); the confirmation email carrying
    the manage link (slice 6).
 6. **Messages and calendar**: booking templates, reminders as scheduled actions, the Google Calendar writer.
