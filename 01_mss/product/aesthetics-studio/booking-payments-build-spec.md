@@ -409,6 +409,35 @@ diary must move without losing or doubling a booking (BKG-011).
 7. **No-show fees with a kept card**: only if B8.8 says so.
 8. **Forward diary**: the extraction tool's Upcoming mode, the import with its review list and count check, a
    rehearsal on a copy in the sandbox (made-up rows only).
+   (**Built 11 Dec 2026**: platform fe2738e, facts 37d66cb, migration `022_forward_diary.sql`, SOP-PLAT-005 section 7
+   in 8c80a5e; extraction tool in the PureMed repo 5f7ea40.) What landed: `faces-extract.mjs --upcoming <catch-up
+   folder> --from <cutover day>` reads each read-list client's Upcoming tab into `faces-upcoming-appointments.csv`
+   in the importer's columns, resuming without writing a booking twice. **It refuses to run until `UPCOMING` in
+   `faces-site.mjs` is confirmed**: the practitioner, deposit and cancelled-status field names of an Upcoming
+   appointment have never been seen (the tool only read Previous), and a wrong GraphQL field fails the query, so they
+   come from `--record` on a client with a booking ahead (SOP-PLAT-005 section 7 step 1). The end time comes from
+   `cld_rc_end`, already in the query. `import-forward-diary` (dry run by default, inside a rolled-back savepoint)
+   places each row: matched only through the person's Faces record (`faces:<client id>`), confirmed, `source faces`
+   with the Faces appointment id in `booking.source_ref` (unique, so a re-run adds nothing), Faces' duration where
+   given, deposit recorded as paid in Faces (`snapshot.payment = "faces"`), price and policies from today's
+   catalogue and today's rules recorded as **not applied**. A mapping file turns Faces treatment and staff names
+   into keys and is refused if it points at anything the clinic doesn't have. Review list (no names): person not
+   matched, person not active, treatment or practitioner not mapped, time taken. Rows read must equal imported +
+   already + review. Imported bookings go to the calendar, get the forms link, and a reminders-only series
+   (`booking-imported`; no confirmation, Faces sent one); they carry **no manage link**, because a deposit taken in
+   Faces can't be refunded here (reminders 52 and 53 now show the change-or-cancel line only when there is a link).
+   An enrolment whose every step has passed is completed at once. 6 tests (`test/forward-diary.test.ts`), 3 in the
+   tool; full suite 502 pass. **Sandbox rehearsal, 11 Dec** (made-up Faces ids on three synthetic Vera people, the
+   file written by the tool's own `runUpcoming`): 6 rows, 3 placed, 3 for review (unmapped treatment, a clash,
+   an unknown client), counts balanced; the commit and a re-run (0 imported, 3 already) both recorded as jobs; each
+   placed booking queued for the calendar with its reminders.
+   **Calls made here, for Osman to confirm:** (ii) imported bookings get no online change or cancel; (jj) no
+   confirmation for them, only reminders, so one in the first week after cutover gets only the 2-day reminder;
+   (kk) today's rules are not applied to them (Faces took them), and their price is today's catalogue price, not
+   Faces'; (ll) a person new since the import goes to the review list rather than being created from the Faces
+   row (the final catch-up brings their record); (mm) the Faces client id is assumed to be the Sr No the
+   reconciliation key uses (`faces:<id>`): confirm on the first real dry run, where every row would otherwise show
+   as `person_not_matched`.
 9. **Data protection**: platform facts (Stripe as a recipient, the calendar, booking and payment tables), retention
    from B8.9 and B8.10 with an expiry job, erasure (a booking with a payment is kept for the payment record's period
    and its person made inactive, as for old notes), `service/data-protection.json`, and SOP-PLAT-007 (booking and
@@ -451,9 +480,11 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Booking slice 8, the forward diary import (slice 7, kept cards, only if B8.8 says so). In
-`~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, not pushed): booking slices 1 to 6 and signed
-documents 1 to 4 done (11 Dec), G33 closed. Read section 10 (cutover) and slice 8: the extraction tool's Upcoming mode,
-the import with its review list and count check, a rehearsal on a copy in the sandbox (made-up rows only). The
-calendar writer still needs a real Google run (SOP-PLAT-001). Osman's calls (k) to (cc) open here, (dd) to (hh) in
-`signed-documents-build-spec.md`.
+Booking slice 9 (data protection), then the cutover checklist. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
+`signed-docs-1`, not pushed): booking slices 1 to 6 and 8 and signed documents 1 to 4 done (11 Dec); slice 7 (kept
+cards) only if B8.8 says so. Slice 9: retention from B8.9 and B8.10 with an expiry job (G34), `service/data-protection.json`
+for the 013 to 022 tables, Stripe as a recipient (G36), the data-protection review's open items under slice 5, and
+SOP-PLAT-007 (booking and payments) and SOP-PLAT-008 (cutover, section 10 as a runbook). Before cutover, real runs
+still owed: the Google Calendar writer (SOP-PLAT-001), `faces-extract.mjs --record` to confirm `UPCOMING`
+(SOP-PLAT-005 section 7), Nafisa approving every booking and forms email. Osman's calls (k) to (mm) are open here
+and in `signed-documents-build-spec.md`.
