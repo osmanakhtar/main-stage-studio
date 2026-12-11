@@ -378,8 +378,10 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5 and
-signed documents 1 to 3 done), read this spec's sections 9 and 11 (slices 5 and 6) and signed documents slice 4:
-booking templates from care@ (confirmation with `ensureManageLink` from `links.ts`, reminders 7 days and 48 hours as
-scheduled actions, moved, cancelled, refunded), then the Google Calendar writer. Osman's calls (k) to (p) under
-slice 5 first. Before shipping anything: G33 and a real Stripe test-mode run with `npm run sandbox:hold`.
+G33, then booking slice 6. In `~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, booking slices 1 to 5
+and signed documents 1 to 3 done, Stripe test mode passed 11 Dec), first close G33 in
+`service/src/dp/platform-facts.json`: erasure and inactive retirement (`src/modules/people/people.ts`) must cover
+`booking`, `booking_link`, `payment`, `signing_request` and `clinical_document` (and its PDF in the file store),
+keeping what the payment record and clinical retention require and saying so in the facts; tests; re-read the facts.
+Then slice 6 (sections 9 and 11, signed documents slice 4): booking messages from care@ with `ensureManageLink`,
+reminders as scheduled actions, then the Google Calendar writer. Osman's calls (k) to (p) under slice 5 still open.
