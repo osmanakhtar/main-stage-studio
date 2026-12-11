@@ -451,10 +451,9 @@ no clinical records beyond the signed documents module and the existing Record t
 
 ## Resume prompt
 
-Signed documents slice 4, then booking slice 7 or 8. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
-`signed-docs-1`, not pushed): booking slices 1 to 6 done (messages and the Google Calendar writer, 11 Dec), G33 closed.
-Next is signed documents slice 4 (`signed-documents-build-spec.md` section 4 and its resume prompt): the signing link
-in the booking confirmation, the forms block in the 7-day and 2-day reminders (unsigned: the link; signed: "your forms
-are done"), and the signed copy emailed with its PDF (D8). Then booking slice 8 (the forward diary import) before
-cutover. The calendar writer still needs a real Google run (SOP-PLAT-001, "Adding the calendar"). Osman's calls (k)
-to (cc) are open under slices 5 and 6.
+Booking slice 8, the forward diary import (slice 7, kept cards, only if B8.8 says so). In
+`~/workspace/.worktrees/sp-signed-docs-1` (branch `signed-docs-1`, not pushed): booking slices 1 to 6 and signed
+documents 1 to 4 done (11 Dec), G33 closed. Read section 10 (cutover) and slice 8: the extraction tool's Upcoming mode,
+the import with its review list and count check, a rehearsal on a copy in the sandbox (made-up rows only). The
+calendar writer still needs a real Google run (SOP-PLAT-001). Osman's calls (k) to (cc) open here, (dd) to (hh) in
+`signed-documents-build-spec.md`.
