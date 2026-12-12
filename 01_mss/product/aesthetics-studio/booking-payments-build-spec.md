@@ -2,7 +2,7 @@
 
 *Build spec, v0.1, 18 October 2026. **Status 12 Dec 2026:** slices 1 to 6 and 8 built, G33 (erasure) closed, slice 9 started (retention job built), not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
 work is on `signed-docs-1` (worktree `.worktrees/sp-signed-docs-1`), which holds booking, signed documents and `main`
-together because they go live together at cutover. Next is the rest of slice 9 (data-protection contract, SOPs). If
+together because they go live together at cutover. Next is the rest of slice 9 (review items, SOP-PLAT-007 and 008). If
 Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet for import (9 Nov). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
 (`requirements-register.py`) and `booking-engine/booking-engine-plan.md` §3 to §9 inside the live platform, per D3
 (customer records and bookings in house, Faces replaced). Parent canon: `platform-design.md`. Repo:
@@ -464,9 +464,20 @@ diary must move without losing or doubling a booking (BKG-011).
    any other; (pp) unsigned requests follow the bookings period (B8.9); (qq) Stripe's notification log follows the
    payments period; (rr) a DPIA on older retention wording deletes nothing until signed again, as erasure refuses;
    (ss) inactive people are left to their `retain_until`; (tt) a booking's events in the activity log stay (G37).
-   **Still to do in slice 9:** `service/data-protection.json` for the 013 to 023 tables (`make datamap`: 7 fail,
-   including 12 unclassified tables, 24 with no retention, `api.stripe.com` with no processor entry), Stripe as a
-   recipient (G36), the open review items under slice 5, SOP-PLAT-007 and SOP-PLAT-008.
+   **Data-protection contract, 12 Dec 2026** (7ee86dd): `service/data-protection.json` classifies the 12 tables of
+   013 to 023 (booking, payment, stripe_event, booking_link, diary_exception, signing_request, clinical_document as
+   operational or evidential; calendar_sync and file_removal system; the three template tables config), adds purposes
+   `booking-payments` and `signed-documents` (no basis, as for every purpose), declares retention as `retention.ts`
+   enforces it, and declares Stripe (api.stripe.com, js.stripe.com) with `dpa` and `transfer` unset. The Google entry
+   and the facts' Google row now cover the Calendar writer. `make datamap`: 7 fail to 5, all answers for the clinic
+   or adviser (Article 6 and 9 bases, DPAs and transfers, retention of the pre-booking tables, a DPIA file path:
+   the signed DPIA lives in `dp_document`), plus `diary_exception` with no period (staff time off: nothing deletes
+   it). Stripe was already a recipient in `platform-facts.json` (slice 4) and matches the code (amount, "Deposit",
+   booking and tenant ids); **G36 stays open**: Stripe's role and US transfers are the clinic's review (B8.7).
+   `rule-trace.json` declares the slice 8 job id as a purity exception (for Osman to ratify): `make trace` 0 fail.
+   **Still to do in slice 9:** the open review items under slice 5 (`erase()` exported and skipping both refusals;
+   `addPaper` racing an erasure; a refund on an erased person's kept booking writing a new typed reason; "(no name)"
+   in the diary), SOP-PLAT-007 and SOP-PLAT-008.
 
 ## 12. Before it is called done
 
@@ -507,9 +518,9 @@ no clinical records beyond the signed documents module and the existing Record t
 
 Booking slice 9 (data protection), then the cutover checklist. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
 `signed-docs-1`, not pushed): booking slices 1 to 6 and 8 and signed documents 1 to 4 done (11 Dec); slice 7 (kept
-cards) only if B8.8 says so. Slice 9 started 12 Dec: retention job done (7460a9c, migration 023). Still to do:
-`service/data-protection.json` for the 013 to 023 tables (`make datamap` lists them), Stripe as a recipient (G36), the
-slice 8 trace exception, the data-protection review's open items under slice 5, and
+cards) only if B8.8 says so. Slice 9 started 12 Dec: retention job (7460a9c, migration 023) and the
+data-protection contract with Stripe and the trace exception (7ee86dd) done; G36 waits on the clinic (B8.7). Still
+to do: the data-protection review's open items under slice 5, and
 SOP-PLAT-007 (booking and payments) and SOP-PLAT-008 (cutover, section 10 as a runbook). Before cutover, real runs
 still owed: the Google Calendar writer (SOP-PLAT-001), `faces-extract.mjs --record` to confirm `UPCOMING`
 (SOP-PLAT-005 section 7), Nafisa approving every booking and forms email. Osman's calls (k) to (mm) are open here
