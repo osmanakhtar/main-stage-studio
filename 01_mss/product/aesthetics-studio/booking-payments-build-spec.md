@@ -1,8 +1,8 @@
 # Build spec: booking and Stripe deposits
 
-*Build spec, v0.1, 18 October 2026. **Status 11 Dec 2026:** slices 1 to 5 built and G33 (erasure) closed, not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
+*Build spec, v0.1, 18 October 2026. **Status 12 Dec 2026:** slices 1 to 6 and 8 built, G33 (erasure) closed, slice 9 started (retention job built), not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
 work is on `signed-docs-1` (worktree `.worktrees/sp-signed-docs-1`), which holds booking, signed documents and `main`
-together because they go live together at cutover. Next is slice 6 (messages and calendar). If
+together because they go live together at cutover. Next is the rest of slice 9 (data-protection contract, SOPs). If
 Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet for import (9 Nov). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
 (`requirements-register.py`) and `booking-engine/booking-engine-plan.md` §3 to §9 inside the live platform, per D3
 (customer records and bookings in house, Faces replaced). Parent canon: `platform-design.md`. Repo:
@@ -442,6 +442,31 @@ diary must move without losing or doubling a booking (BKG-011).
    from B8.9 and B8.10 with an expiry job, erasure (a booking with a payment is kept for the payment record's period
    and its person made inactive, as for old notes), `service/data-protection.json`, and SOP-PLAT-007 (booking and
    payments), SOP-PLAT-008 (cutover).
+   (**Started 12 Dec 2026.** The erasure part was done under G33 in slice 5, with call (q) replacing "made inactive"
+   above.) **Retention built** (7460a9c, facts f5d401f, migration `023_retention.sql`):
+   `src/modules/people/retention.ts` `expireRecords`, run by the worker each tick after `retireInactive`. Periods come
+   only from the latest signed DPIA, read as erasure reads B8.11: B8.9 bookings that are over, and requests to sign
+   never signed (cancelled or lapsed), from the appointment's or visit's date on the clinic's clock; B8.10 a booking's
+   payments together once the latest is past the period (refunds first), and `stripe_event` rows from arrival; B8.11
+   all of a current client's signed forms once the last signed visit is past the period, files queued through
+   `file_removal`, with the requests they were signed from. A booking stays while a payment, a signed form or a signed
+   request names it; deleting one marks its calendar event, deletes its manage link and unlinks its enrolment.
+   Erased people's kept bookings go once their payments have. Nothing on no DPIA, an unanswered question,
+   "permanently", or a DPIA signed on older A4/A7 wording (`retention.policy_stale`, once a day). One
+   `retention.expired` event per person, counts and periods only; `retention.expire_failed` once a day per person.
+   Migration 023: the form guard also lets a delete through where the transaction has `set local app.retention =
+   'forms'`; delete granted on `payment` and `stripe_event`. Part A rows and G34 reworded (G34 is now: nothing ends
+   until the clinic answers). 8 tests (`test/retention.test.ts`), including a booking at 23:30 on the clinic's
+   calendar; full suite 510 pass. `make trace`: 1 fail from slice 8 (`randomUUID()` for the job id in
+   `forward-import.ts`, an identifier not a decision: declare an exception), 3 warn.
+   **Calls made here, for Osman to confirm:** (nn) signed forms go all together from the last signed visit, not form
+   by form, matching the inactive rule; (oo) a cancelled booking or lapsed hold counts from its appointment date like
+   any other; (pp) unsigned requests follow the bookings period (B8.9); (qq) Stripe's notification log follows the
+   payments period; (rr) a DPIA on older retention wording deletes nothing until signed again, as erasure refuses;
+   (ss) inactive people are left to their `retain_until`; (tt) a booking's events in the activity log stay (G37).
+   **Still to do in slice 9:** `service/data-protection.json` for the 013 to 023 tables (`make datamap`: 7 fail,
+   including 12 unclassified tables, 24 with no retention, `api.stripe.com` with no processor entry), Stripe as a
+   recipient (G36), the open review items under slice 5, SOP-PLAT-007 and SOP-PLAT-008.
 
 ## 12. Before it is called done
 
@@ -482,8 +507,9 @@ no clinical records beyond the signed documents module and the existing Record t
 
 Booking slice 9 (data protection), then the cutover checklist. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
 `signed-docs-1`, not pushed): booking slices 1 to 6 and 8 and signed documents 1 to 4 done (11 Dec); slice 7 (kept
-cards) only if B8.8 says so. Slice 9: retention from B8.9 and B8.10 with an expiry job (G34), `service/data-protection.json`
-for the 013 to 022 tables, Stripe as a recipient (G36), the data-protection review's open items under slice 5, and
+cards) only if B8.8 says so. Slice 9 started 12 Dec: retention job done (7460a9c, migration 023). Still to do:
+`service/data-protection.json` for the 013 to 023 tables (`make datamap` lists them), Stripe as a recipient (G36), the
+slice 8 trace exception, the data-protection review's open items under slice 5, and
 SOP-PLAT-007 (booking and payments) and SOP-PLAT-008 (cutover, section 10 as a runbook). Before cutover, real runs
 still owed: the Google Calendar writer (SOP-PLAT-001), `faces-extract.mjs --record` to confirm `UPCOMING`
 (SOP-PLAT-005 section 7), Nafisa approving every booking and forms email. Osman's calls (k) to (mm) are open here
