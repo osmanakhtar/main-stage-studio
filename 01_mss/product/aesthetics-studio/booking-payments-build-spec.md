@@ -1,8 +1,8 @@
 # Build spec: booking and Stripe deposits
 
-*Build spec, v0.1, 18 October 2026. **Status 12 Dec 2026:** slices 1 to 6 and 8 built, G33 (erasure) closed, slice 9 started (retention job built), not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
+*Build spec, v0.1, 18 October 2026. **Status 12 Dec 2026:** slices 1 to 6, 8 and 9 built, G33 (erasure) closed, not pushed. Slices 1 to 3 on branch `booking-slice-1`; from slice 4 the
 work is on `signed-docs-1` (worktree `.worktrees/sp-signed-docs-1`), which holds booking, signed documents and `main`
-together because they go live together at cutover. Next is the rest of slice 9 (review items, SOP-PLAT-007 and 008). If
+together because they go live together at cutover. Next is the go/no-go list in SOP-PLAT-008 (section 12 below). If
 Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet for import (9 Nov). Implements requirements BKG-001 to BKG-012 and PAY-001 to PAY-005
 (`requirements-register.py`) and `booking-engine/booking-engine-plan.md` §3 to §9 inside the live platform, per D3
 (customer records and bookings in house, Faces replaced). Parent canon: `platform-design.md`. Repo:
@@ -475,9 +475,17 @@ diary must move without losing or doubling a booking (BKG-011).
    it). Stripe was already a recipient in `platform-facts.json` (slice 4) and matches the code (amount, "Deposit",
    booking and tenant ids); **G36 stays open**: Stripe's role and US transfers are the clinic's review (B8.7).
    `rule-trace.json` declares the slice 8 job id as a purity exception (for Osman to ratify): `make trace` 0 fail.
-   **Still to do in slice 9:** the open review items under slice 5 (`erase()` exported and skipping both refusals;
-   `addPaper` racing an erasure; a refund on an erased person's kept booking writing a new typed reason; "(no name)"
-   in the diary), SOP-PLAT-007 and SOP-PLAT-008.
+   **Slice 5 review items closed, 12 Dec 2026** (35682e5): `erase()` is now `eraseForTests` and refuses outside the
+   test runner; `addPaper` takes `for share` on the person row, so an erasure or inactive status either waits for the
+   form (and then deals with it) or makes it refuse; a refund on an erased person's kept booking stores "Removed at
+   erasure" for any reason, in the payment and the `payment.refund_started` event; the diary shows those bookings as
+   "(erased)". 2 tests (one shown to fail without the lock); full suite 512 pass (`consultation.test.ts` can't load
+   from a worktree, as before); `make trace` 0 fail, `make datamap` 5 fail unchanged.
+   **SOPs, 12 Dec 2026** (aea3721): SOP-PLAT-007 (booking and payments: Stripe connection, messages, calendar, the
+   diary day to day, checks, failures) and SOP-PLAT-008 (cutover runbook from section 10, with a go/no-go list).
+   Both not yet run on PureMed. **Found while writing them:** PureMed has no `booking.json` and its
+   `treatments.json` has no booking fields yet (B3 to B5, B8, B10 values from Nafisa); the extraction plan's 30 Nov
+   backstop on the Faces data files has passed without the decision to move it.
 
 ## 12. Before it is called done
 
@@ -518,10 +526,9 @@ no clinical records beyond the signed documents module and the existing Record t
 
 Booking slice 9 (data protection), then the cutover checklist. In `~/workspace/.worktrees/sp-signed-docs-1` (branch
 `signed-docs-1`, not pushed): booking slices 1 to 6 and 8 and signed documents 1 to 4 done (11 Dec); slice 7 (kept
-cards) only if B8.8 says so. Slice 9 started 12 Dec: retention job (7460a9c, migration 023) and the
-data-protection contract with Stripe and the trace exception (7ee86dd) done; G36 waits on the clinic (B8.7). Still
-to do: the data-protection review's open items under slice 5, and
-SOP-PLAT-007 (booking and payments) and SOP-PLAT-008 (cutover, section 10 as a runbook). Before cutover, real runs
+cards) only if B8.8 says so. Slice 9 done 12 Dec: retention (7460a9c), data-protection contract (7ee86dd), slice 5
+review items (35682e5), SOP-PLAT-007 and SOP-PLAT-008 (aea3721); G36 waits on the clinic (B8.7). Next: work through
+SOP-PLAT-008's go/no-go list (PureMed's booking config, the 30 Nov backstop decision, merge and ship). Before cutover, real runs
 still owed: the Google Calendar writer (SOP-PLAT-001), `faces-extract.mjs --record` to confirm `UPCOMING`
 (SOP-PLAT-005 section 7), Nafisa approving every booking and forms email. Osman's calls (k) to (mm) are open here
 and in `signed-documents-build-spec.md`.
