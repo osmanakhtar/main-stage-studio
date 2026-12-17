@@ -11,7 +11,7 @@ The company page was claimed and left empty. This doc is everything needed to ma
 
 ## Done 17 Dec 2026
 
-Filled in through Claude in Chrome: logo, cover, tagline, overview, website, industry (Design Services), eight specialties, custom button (Visit website, https://mainstagestudio.co.uk/start). Left as Os set them at claim: company size 2-10, company type Self Employed. Still empty: location, year founded, phone. Admin: https://www.linkedin.com/company/116063128/admin/ (public URL linkedin.com/company/mainstagestudio).
+Filled in through Claude in Chrome: logo, cover, tagline, overview, website, industry (Design Services), eight specialties, custom button (Visit website, https://mainstagestudio.co.uk/start/, slash added 17 Dec 2026 so it skips the site's http slash redirect). Left as Os set them at claim: company size 2-10, company type Self Employed. Still empty: location, year founded, phone. Admin: https://www.linkedin.com/company/116063128/admin/ (public URL linkedin.com/company/mainstagestudio).
 
 ## 1. Images
 
@@ -34,7 +34,7 @@ Filled in through Claude in Chrome: logo, cover, tagline, overview, website, ind
 | Company type | Self-owned (or Privately held, if MSS is a limited company) |
 | Founded | **Os to fill** |
 | Location | **Os to fill** (city only is enough; no street address needed) |
-| Custom button | Visit website, pointing at https://mainstagestudio.co.uk/start |
+| Custom button | Visit website, pointing at https://mainstagestudio.co.uk/start/ |
 | Specialties | Brand identity, Website design, Websites you edit yourself, Guides, quizzes and follow-up emails, Social media content, Customer records and consent, Booking and onboarding for regulated firms, Owner-led businesses |
 
 ## 3. Overview (About)
