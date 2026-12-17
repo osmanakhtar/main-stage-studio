@@ -1,0 +1,12 @@
+# mainstagestudio.co.uk server rules (Apache behind nginx, Cloudways Hybrid stack).
+# TLS ends at nginx, so Apache sees every request as plain http. Its built-in trailing-slash
+# redirect therefore sent /start to http://.../start/. Fixed 17 Dec 2026: add the slash
+# ourselves, always to an absolute https address, so the result is the same for http and
+# https visitors and is safe for Varnish to cache.
+# http -> https for the whole site is NOT done here: use Cloudways > SSL > Enforce HTTPS
+# (nginx level). A scheme check in this file could loop if Varnish caches the redirect.
+
+RewriteEngine On
+DirectorySlash Off
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://mainstagestudio.co.uk/$1/ [R=301,L,NE]

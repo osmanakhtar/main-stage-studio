@@ -332,11 +332,6 @@ a.wcard:hover{background-color:#171613}
 .built b{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:700;font-size:20px}
 /* about */
 .portrait{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1)}
-/* career logos: one tone (make-logos.py), heights set per logo so they read at the same weight */
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
-.logos .label{flex-basis:100%}
-.logos img{height:var(--h);width:auto;opacity:.75}
-@media(max-width:700px){.logos{gap:22px 28px}.logos img{height:calc(var(--h)*.8)}}
 .beliefs{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
 .beliefs li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:20px;font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:700}
 .beliefs li span:first-child{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--rig);padding-top:6px}
@@ -1154,21 +1149,6 @@ def cases():
          'Vera Aesthetics, a fictional clinic: the site, then the treatments', 'platform', DEMO_JOURNEY + 'vera')
 
 
-# Career logos (make-logos.py, sources in brand/career-logos/SOURCES.md): broadcast, then financial services.
-# Career history only: never shown as MSS clients. Optional third value: an optical size nudge for heavy or light marks.
-CAREER = [('universal', 'Universal Pictures'), ('discovery', 'Discovery Channel'), ('bbc', 'BBC', .8), ('rte', 'RTÉ', .9),
-          ('nickelodeon', 'Nickelodeon'), ('technicolor', 'Technicolor'), ('mobil', 'Mobil Oil', .75), ('barclays', 'Barclays'),
-          ('lloyds-bank', 'Lloyds Bank'), ('virgin-money', 'Virgin Money'), ('chase-uk', 'Chase UK'), ('10x-banking', '10x Banking'),
-          ('newday', 'NewDay', 1.15), ('argos-pay', 'Argos Pay', .7)]
-
-
-def logo_h(f, k=1):
-    """Display height for a logo: wide wordmarks shorter, compact marks taller, so each carries about the same weight."""
-    from PIL import Image
-    w, h = Image.open(os.path.join(A, f'logo-{f}.webp')).size
-    return round(k * min(40, max(16, 24 * (3.2 / (w / h)) ** .5)))
-
-
 def about():
     beliefs = ['Good technology should be accessible, not kept for the enterprise.', 'You should own what you pay for. Code, content, customer records.', 'Prices belong on the page.',
                'Nothing goes live until you give the cue.']
@@ -1178,9 +1158,8 @@ def about():
                      '<div class="framed" style="max-width:420px"><img class="portrait" src="assets/os-akhtar-mono-4x5-oct26c.webp" alt="Os Akhtar, black and white portrait" width="800" height="1000"></div></div>', 'first')
         + sec('career', '<div class="split"><div><p class="label">Before MSS</p></div><div class="body lede">'
                         '<p>I spent ten years in broadcast technology, launching TV channels across three continents, where a mistake goes out live to everyone at once. Then over a decade in financial services: banking, lending and wealth platforms, building the onboarding and identity systems that millions of customers go through to open an account. Systems that weren\'t allowed to fail.</p>'
-                        '<p>That same discipline goes into everything I build for you.</p>'
-                        '<div class="logos"><p class="label">Worked for and with, before MSS</p>'
-                        + ''.join(f'<img src="assets/logo-{f}.webp" alt="{n}" style="--h:{logo_h(f, *k)}px" loading="lazy">' for f, n, *k in CAREER) + '</div></div></div>')
+                        '<p>That same discipline goes into everything I build for you.</p></div></div>')
+        # Career logos removed 17 Dec 2026 (decisions log): employer names stay off the site.
         + sec('why', '<div class="split"><div><p class="label">Why MSS exists</p></div><div class="body lede">'
                      "<p>Big organisations run on systems that are checked, recorded and signed off before anything goes live. Every founder should have the same. My mission is to put enterprise-grade systems, and the thinking behind them, in the hands of founders.</p>"
                      "<p>I kept seeing good businesses rent their own front door. Their site, their list and their records sat with someone else, and every change cost a ticket and an invoice. I'd rather build things you can run without me. If you keep paying me, it should be because the work is good, not because you're locked in.</p></div></div>")
