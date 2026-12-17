@@ -789,7 +789,7 @@ def home():
         f'<figure class="hero-film" data-film><div class="film-clip wide">{film("hero")}</div><div class="film-clip tall">{film("hero45")}</div><button class="film-pause label" type="button" aria-pressed="false">Pause</button></figure>'
         f'<h1 class="d1">Run the <span class="marked">show.</span></h1>'
         f'<div class="sub"><p class="lede">Brand, website, content and the systems behind them. Built by one studio. Handed over with the controls.</p>'
-        f'<div class="ctas"><a class="btn primary" href="#lineup">See what I build {ARROW}</a><a class="btn" href="start.html">Start a project</a></div></div>'
+        f'<div class="ctas"><a class="btn primary" href="#lineup">See products and prices {ARROW}</a><a class="btn" href="start.html">Start a project</a></div></div>'
         f'</div></section>\n'
         + sec('problem', '<div class="split wide-left" style="align-items:center"><div><h2 class="d2">Most small businesses rent their own front door.</h2>'
               '<div class="body lede" style="margin-top:28px"><p>The designer you have to email to change a word. Four logins to send one newsletter. The agency that launched it and kept the keys.</p>'

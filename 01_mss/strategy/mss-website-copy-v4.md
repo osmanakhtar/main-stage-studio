@@ -40,7 +40,7 @@ Founding price large, target price struck through beside it, then the unit. Unde
 ### 1. Hero `data-stage-section="hero"`
 > **Run the show.**
 > Brand, website, content and the systems behind them. Built by one studio. Handed over with the controls.
-> `See what I build` · `Start a project`
+> `See products and prices` · `Start a project`
 
 ### 2. The problem `data-stage-section="problem"`
 > **Most small businesses rent their own front door.**
