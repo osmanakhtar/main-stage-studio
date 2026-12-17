@@ -82,7 +82,7 @@ Design each master once, at the largest canvas it needs. Every other format is c
 |---|---|---|---|---|
 | P1 | Instagram avatar: the Spike mark on Stage Black | 1:1, 1080 | Code from `brand/mark/` | New |
 | P2 | LinkedIn personal banner: "Run the show" and the seven product names in Geist Mono, left 30% plain | 1584×396 | Code | New |
-| P3 | LinkedIn company cover and logo | 1128×191, 400×400 | Code | New |
+| P3 | LinkedIn company cover and logo | 1128×191, 400×400 | Code | Have: live 17 Dec 2026, see `linkedin-company-page.md` |
 | P4 | Instagram highlight covers: Work, Products, How, Prices (a Cue Red dot and a mono label on each) | 9:16 | Code | New |
 | P5 | Sting end card in 4:5 (brand.json currently maps 4:5 to the 1:1 sting) | 4:5, 1080×1350 | Film (re-render) | Edit |
 

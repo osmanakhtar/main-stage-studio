@@ -1,0 +1,10 @@
+const { chromium } = require('/Users/osmanakhtar/workspace/scripts/node_modules/playwright');
+(async()=>{const b=await chromium.launch();
+let p=await b.newPage({viewport:{width:1128,height:191},deviceScaleFactor:3});
+await p.goto('file://'+__dirname+'/company-cover.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+await p.screenshot({path:__dirname+'/mss-linkedin-cover-3384x573.png'});
+const box=await p.evaluate(()=>{const r=document.querySelector('h1').getBoundingClientRect();return [r.left,r.top,r.right,r.bottom].map(Math.round)});
+console.log('text box x,y,x2,y2:',box.join(','));
+p=await b.newPage({viewport:{width:800,height:640},deviceScaleFactor:2});
+await p.goto('file://'+__dirname+'/preview.html');await p.waitForTimeout(300);
+await p.screenshot({path:__dirname+'/crop-preview.png',fullPage:true});await b.close();})();
