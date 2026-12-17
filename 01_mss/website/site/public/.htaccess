@@ -1,12 +1,21 @@
-# mainstagestudio.co.uk server rules (Apache behind nginx, Cloudways Hybrid stack).
-# TLS ends at nginx, so Apache sees every request as plain http. Its built-in trailing-slash
-# redirect therefore sent /start to http://.../start/. Fixed 17 Dec 2026: add the slash
-# ourselves, always to an absolute https address, so the result is the same for http and
-# https visitors and is safe for Varnish to cache.
-# http -> https for the whole site is NOT done here: use Cloudways > SSL > Enforce HTTPS
-# (nginx level). A scheme check in this file could loop if Varnish caches the redirect.
+# mainstagestudio.co.uk server rules. Needs the Cloudways app on the Hybrid (Nginx + Apache)
+# Web Stack; on Nginx-only this file is ignored (that was the case until 17 Dec 2026).
+# TLS ends at nginx, so Apache sees every request as plain http, and its built-in
+# trailing-slash redirect sent /start to http://.../start/. Every redirect below therefore
+# goes to an absolute https address, so the result is the same for http and https visitors
+# and is safe for Varnish to cache (Varnish keys on the host).
+# http -> https for the whole site: Cloudways > Application Settings > HTTPS Redirection (on).
 
 RewriteEngine On
 DirectorySlash Off
+
+# 1. www goes to the main domain in one hop, adding a missing folder slash at the same time.
+RewriteCond %{HTTP_HOST} ^www\.mainstagestudio\.co\.uk$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://mainstagestudio.co.uk/$1/ [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\.mainstagestudio\.co\.uk$ [NC]
+RewriteRule ^ https://mainstagestudio.co.uk%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Folder paths without the slash: add it ourselves, on https (added 17 Dec 2026).
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.*[^/])$ https://mainstagestudio.co.uk/$1/ [R=301,L,NE]
