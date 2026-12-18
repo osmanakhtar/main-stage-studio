@@ -125,7 +125,7 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 - **What you get:** positioning in one page; the name story and a line that holds it; tone of voice guide; visual identity (mark, colour, type, imagery rules); a short brand book; a starter asset set (generated imagery and templates).
 - **You own:** every source file, every font licence noted, the brand book in an editable format.
 - **Timeline:** 3 to 4 weeks.
-- **Price:** £750 founding, £2,500 target (§5.8).
+- **Price:** £1,250 founding, £2,500 target (§5.8).
 - **Proof:**
   - Art by Ayesha Johar, brand direction (client, in progress, not yet signed off). The Johar meaning, the line "beauty is a form of resistance", four visual directions from her own paintings.
   - Sable (self-initiated): an identity built around a character and a world.
@@ -139,7 +139,7 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 - **What you get:** 10 pages (each extra page priced separately), copy written in your voice, built as a static site, live editing so you change words and images yourself, search and AI-search basics (sitemap, schema, canonicals), forms wired to wherever they need to go, launch and domain handled.
 - **You own:** the code, in your own repository; the domain; the content.
 - **Timeline:** 3 to 5 weeks.
-- **Price:** £540 founding, £1,800 target, for 10 pages. Each page beyond 10: £22.50 founding, £75 target. Under 10 pages the price stays the same.
+- **Price:** £900 founding, £1,800 target, for 10 pages. Each page beyond 10: £37.50 founding, £75 target. Under 10 pages the price stays the same.
 - **Proof:** PureMed Aesthetics (client, live at puremed.uk since 30 Sep 2026). 20 pages, edited by the owner herself through Stage, consultation quiz, guide funnels, structured data for search.
 - **Supporting:** the MSS site (live), the booking-engine case study pages (fictional tenants, labelled as such).
 
@@ -150,7 +150,7 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 - **What you get:** a lead magnet (guide or quiz), its landing and thank-you pages, consent wording, a 4 to 6 email follow-up series written with you, ad and social creative for launch, and click tracking so you can see what worked.
 - **You own:** the pages, the emails, the list.
 - **Timeline:** 2 to 3 weeks.
-- **Price:** £540 founding, £1,800 target. Needs Website or an existing site it can attach to, and a place to send email from (Platform, or an existing tool).
+- **Price:** £900 founding, £1,800 target. Needs Website or an existing site it can attach to, and a place to send email from (Platform, or an existing tool).
 - **Proof:** PureMed (client, live). The skin guide and sagging-jowls guide funnels, the CO₂ consultation quiz, email series written and approved by the owner in her own console.
 
 ### 5.4 Content
@@ -160,7 +160,7 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 - **What you get:** a monthly calendar, designed posts and carousels, edited reels and clips, captions in your voice, every piece checked against your rules (claims, regulated words) and approved by you before it goes anywhere.
 - **You own:** every asset and every source file, delivered to your own storage.
 - **Timeline:** monthly, three-month minimum.
-- **Price:** £1,050 a month founding, £3,500 a month target.
+- **Price:** £1,750 a month founding, £3,500 a month target.
 - **Proof:**
   - ~~A televised combat sports promotion: weekly content at event pace.~~ **Corrected 11 Oct 2026 (Osman):** it was a one-week consultancy piece. Delivered brand guidelines and a campaign calendar; the tooling was never handed over and no weekly content was run. Not Content proof.
   - PureMed (client): the content pipeline, phase 1 built; publishing phase waits on Meta setup.
@@ -173,7 +173,7 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 - **What you get:** one record per customer instead of four; consent captured and kept properly; email campaigns and automations you write and approve yourself; forms, quizzes and intake that feed it; migration from your old tools; the data protection paperwork (data map, DPIA, DPA) done as part of the build, not after it.
 - **You own:** your data, in your own tenant, exportable at any time.
 - **Timeline:** a fixed-price Foundation in 4 to 6 weeks; anything beyond is scoped.
-- **Price:** Foundation £2,400 founding, £8,000 target; scoped work beyond it quoted per engagement.
+- **Price:** Foundation £4,000 founding, £8,000 target; scoped work beyond it quoted per engagement.
 - **Proof:**
   - PureMed (client, live at app.puremed.uk). Customer records, consent ledger, owner-written email campaigns, consultation scoring, import from Faces and Acuity, DPIA signed 6 Oct and DPA accepted.
   - Booking and intake journeys for a conveyancing firm, an accountancy practice and a clinic (fictional demos, labelled as such).
@@ -185,38 +185,38 @@ Six products. Each has a fixed scope, a starting price, a timeline, and a named 
 *Keeping it all running.*
 
 - **What you get:** hosting, backups, security updates, email sending, small changes on request, and a monthly check.
-- **Price:** £105 a month founding, £350 target, for a site; more when a Platform is running (to be set).
+- **Price:** £175 a month founding, £350 target, for a site; more when a Platform is running (to be set).
 - **Proof:** PureMed, run this way since go-live.
 
 ### 5.7 Bundles
 
 Two bundles, because most buyers want a starting point, not a menu:
 
-- **Opening Night:** Identity + Website as one package, priced as the two together: £1,290 founding, £4,300 target. For a business that needs to look like itself, fast.
+- **Opening Night:** Identity + Website as one package, priced as the two together: £2,150 founding, £4,300 target. For a business that needs to look like itself, fast.
 - **The Whole Show:** Identity + Website + Campaign + Platform Foundation + three months of Content. Priced per engagement, with a stated starting figure once the first one has been delivered.
 
 ### 5.8 Price list: founding and target (ratified 10 Oct 2026)
 
-Targets set by Osman on 10 Oct 2026. **Founding price = 30% of target (70% off)** for every product, offered to the first three clients per product.
+Targets set by Osman on 10 Oct 2026. **Founding price = 50% of target (half price)** for every product, offered to the first three clients per product. Amended by Osman on 18 Dec 2026; it was 30% of target (70% off) from 10 Oct.
 
 | Product | Unit | Target | Founding |
 |---|---|---|---|
-| Identity | one-off | £2,500 | £750 |
-| Website | 10 pages | £1,800 | £540 |
-| Website, extra page | per page beyond 10 | £75 | £22.50 |
-| Campaign | one-off | £1,800 | £540 |
-| Content | per month, 3 month minimum | £3,500 | £1,050 |
-| Platform Foundation | one-off | £8,000 | £2,400 |
-| Care | per month, site | £350 | £105 |
-| Opening Night (Identity + Website) | one-off | £4,300 | £1,290 |
-| Review (added 11 Oct 2026, §5.9) | one week | £1,500 | £450 |
+| Identity | one-off | £2,500 | £1,250 |
+| Website | 10 pages | £1,800 | £900 |
+| Website, extra page | per page beyond 10 | £75 | £37.50 |
+| Campaign | one-off | £1,800 | £900 |
+| Content | per month, 3 month minimum | £3,500 | £1,750 |
+| Platform Foundation | one-off | £8,000 | £4,000 |
+| Care | per month, site | £350 | £175 |
+| Opening Night (Identity + Website) | one-off | £4,300 | £2,150 |
+| Review (added 11 Oct 2026, §5.9) | one week | £1,500 | £750 |
 
 Rules:
 
 - **A page** is a template plus its copy. Blog posts and repeating items (treatments, case studies) count once, as a template. Under 10 pages the price does not drop: 10 is the base.
 - **Founding places:** first three clients per product, then that product moves to target.
 - **Opening Night** is a named package, not a discount: it costs the same as Identity and Website bought separately.
-- **For the record:** these targets sit below the market comparison in `02_clients/puremed/puremed-engagement-proposal.md` (a 5-page freelance site at £1,500 to £3,000). The founding Website price of £540 is below what PureMed was quoted as a non-family client (£2,650 build). This is a deliberate launch-phase choice to win the first reference clients.
+- **For the record:** these targets sit below the market comparison in `02_clients/puremed/puremed-engagement-proposal.md` (a 5-page freelance site at £1,500 to £3,000). The founding Website price of £900 is below what PureMed was quoted as a non-family client (£2,650 build). This is a deliberate launch-phase choice to win the first reference clients.
 - **Publish both on the site:** founding price large, target struck through beside it.
 - Every figure in this section must pass `make figures` before it goes on a public page.
 - Specimens A and B render this list from one data block in `01_mss/brand/mss-v6-specimen.html`.
@@ -336,7 +336,7 @@ Kept from the current rules and sharpened: motion is a lighting cue, not decorat
 - **What you get:** a look at the brand, site, social channels and tools; written findings; brand guidelines tidied or written down; a campaign calendar; a costed plan for what to build; a walkthrough call.
 - **You own:** the findings, guidelines, calendar and plan. No obligation to build with MSS.
 - **Timeline:** one week.
-- **Price:** £450 founding, £1,500 target (30% rule, first three clients). Fee credited against any product bought within 8 weeks.
+- **Price:** £750 founding, £1,500 target (50% rule, first three clients). Fee credited against any product bought within 8 weeks.
 - **Proof:** a televised combat sports promotion (client, anonymised): one-week consultancy, brand guidelines and a campaign calendar delivered.
 - **Why added:** the only offer with real paid proof of exactly that shape, the lowest-risk first purchase for a cautious or regulated buyer, and the one that sells most directly on the founder's advisory and systems judgment. The Soundcheck stays the free call.
 

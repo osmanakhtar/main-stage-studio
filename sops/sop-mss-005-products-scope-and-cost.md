@@ -26,20 +26,20 @@ feature belongs:
 
 | Product | Layer | Type | Target | Founding (first 3) | Timeline |
 |---|---|---|---|---|---|
-| Review | Advisory | One week | £1,500 | £450 | 1 week |
-| Identity | Brand | One-off | £2,500 | £750 | 3 to 4 weeks |
-| Website (10 pages) | Website | One-off | £1,800 | £540 | 3 to 5 weeks |
-| Website, extra page | Website | Per page beyond 10 | £75 | £22.50 | |
-| Opening Night (Identity + Website) | Brand + Website | One-off | £4,300 | £1,290 | 5 to 8 weeks |
-| Campaign | Website, sends via Platform or client tool | One-off | £1,800 | £540 | 2 to 3 weeks |
-| Content | Brand | Monthly, 3-month minimum | £3,500/mo | £1,050/mo | Ongoing |
-| Platform Foundation | Platform | One-off | £8,000 | £2,400 | 4 to 6 weeks |
+| Review | Advisory | One week | £1,500 | £750 | 1 week |
+| Identity | Brand | One-off | £2,500 | £1,250 | 3 to 4 weeks |
+| Website (10 pages) | Website | One-off | £1,800 | £900 | 3 to 5 weeks |
+| Website, extra page | Website | Per page beyond 10 | £75 | £37.50 | |
+| Opening Night (Identity + Website) | Brand + Website | One-off | £4,300 | £2,150 | 5 to 8 weeks |
+| Campaign | Website, sends via Platform or client tool | One-off | £1,800 | £900 | 2 to 3 weeks |
+| Content | Brand | Monthly, 3-month minimum | £3,500/mo | £1,750/mo | Ongoing |
+| Platform Foundation | Platform | One-off | £8,000 | £4,000 | 4 to 6 weeks |
 | Platform modules beyond Foundation | Platform | Scoped | Quoted | Quoted | Scoped |
-| Care (site) | Running | Monthly | £350/mo | £105/mo | Ongoing |
+| Care (site) | Running | Monthly | £350/mo | £175/mo | Ongoing |
 | Care (with Platform) | Running | Monthly | Not set | Not set | Ongoing |
 | Content Studio app | Tool licence | Included with Content or Care (*Proposed*) | Not set standalone | Not set standalone | Ongoing (§4c) |
 
-Founding = 30% of target. Review's fee is credited against any product bought within 8 weeks.
+Founding = 50% of target (30% until 18 Dec 2026). Review's fee is credited against any product bought within 8 weeks.
 
 ---
 
@@ -125,7 +125,7 @@ client, per product, and listed in the scope).
   set-up; the Stripe "pay" link from §2 if wanted.
 - **Out:** a database, logins for the client's customers, bookings, deposits, email
   campaigns, e-commerce, ongoing hosting (that is Care).
-- **Extra pages:** £75 target, £22.50 founding, each beyond 10. Under 10 the price stays.
+- **Extra pages:** £75 target, £37.50 founding, each beyond 10. Under 10 the price stays.
 - **Client pays:** the domain (about £10 to £20 a year), any paid stock or fonts.
   Hosting is billed through Care.
 
@@ -191,22 +191,22 @@ each first engagement.
 
 | Product | Est. hours | Effective rate, founding | Effective rate, target |
 |---|---|---|---|
-| Review | 12 to 16 | £28 to £38/hr | £94 to £125/hr |
-| Identity | 30 to 40 | £19 to £25/hr | £63 to £83/hr |
-| Website (10 pages) | 35 to 50 | £11 to £15/hr | £36 to £51/hr |
-| Website, extra page | 1.5 to 2 | £11 to £15/hr | £38 to £50/hr |
-| Opening Night | 65 to 90 | £14 to £20/hr | £48 to £66/hr |
-| Campaign | 20 to 30 | £18 to £27/hr | £60 to £90/hr |
-| Content (per month) | 25 to 35 | £30 to £42/hr | £100 to £140/hr |
-| Platform Foundation | 80 to 120 | £20 to £30/hr | £67 to £100/hr |
-| Care, site (per month) | 2 to 4 | about £23 to £51/hr | about £85 to £173/hr |
+| Review | 12 to 16 | £47 to £63/hr | £94 to £125/hr |
+| Identity | 30 to 40 | £31 to £42/hr | £63 to £83/hr |
+| Website (10 pages) | 35 to 50 | £18 to £26/hr | £36 to £51/hr |
+| Website, extra page | 1.5 to 2 | £19 to £25/hr | £38 to £50/hr |
+| Opening Night | 65 to 90 | £24 to £33/hr | £48 to £66/hr |
+| Campaign | 20 to 30 | £30 to £45/hr | £60 to £90/hr |
+| Content (per month) | 25 to 35 | £50 to £70/hr | £100 to £140/hr |
+| Platform Foundation | 80 to 120 | £33 to £50/hr | £67 to £100/hr |
+| Care, site (per month) | 2 to 4 | about £41 to £86/hr | about £85 to £173/hr |
 
 Care rates take £4 to £12 a month of hosting per site out of the fee first (§4b.4).
 
 What the table says:
 
-- **Website founding is the weakest product**: £11 to £15 an hour, below PureMed's
-  "another client" rate of £25 an hour and well below the UK day-rate reference of
+- **Website founding is the weakest product**: £18 to £26 an hour, about PureMed's
+  "another client" rate of £25 an hour and below the UK day-rate reference of
   £250 to £600 a day (about £33 to £80 an hour, Osdire, checked 26 Sep 2026). It is a
   deliberate loss leader for the first three; do not extend the founding window for it.
 - **Content and Review pay best per hour** and carry the least delivery risk.
@@ -282,16 +282,16 @@ scope as a third-party cost, paid directly or recharged at cost with no mark-up.
 | Care, site | | Cloudways share, £4 (three sites) to £12 (one site) | MSS carries |
 | Care, with Platform | | Cloudways share plus Platform share: about £19 today, about £9 with three tenants | MSS carries, out of a fee still to be set |
 
-At £35, generation takes about 5% of an Identity at its £750 founding price, and about
-3% of a £1,050 founding Content month. Absorbing it is safe at both prices.
+At £35, generation takes about 3% of an Identity at its £1,250 founding price, and about
+2% of a £1,750 founding Content month. Absorbing it is safe at both prices.
 
 ### 4b.4 What Care has to cover
 
 | | Care, site, founding | Care, site, target | Care, with Platform |
 |---|---|---|---|
-| Fee | £105 | £350 | Not set |
+| Fee | £175 | £350 | Not set |
 | Infrastructure | £4 to £12 | £4 to £12 | about £19 today; about £9 at three tenants |
-| Left for time (2 to 4 hours) | £93 to £101 | £338 to £346 | |
+| Left for time (2 to 4 hours) | £163 to £171 | £338 to £346 | |
 
 **Cost floor for Care with Platform** (*Proposed*, for decision 6): infrastructure share
 plus about 4 hours a month of monitoring, updates and support. At PureMed's "another

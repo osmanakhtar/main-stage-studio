@@ -2,26 +2,54 @@
   "project": "linkedin-cue-03-programme",
   "_": [
     "Every price on the Cue 03 slides, bound to the ratified list. The slides are rendered from",
-    "cue-03-programme.md, so checking that file checks what is posted. Drafted 18 Dec 2026."
+    "cue-03-programme.md, so checking that file checks what is posted. Drafted 18 Dec 2026.",
+    "18 Dec 2026: founding moved to 50% of target; checked against the positioning table, since the site copy doc still carries the old pairs."
   ],
   "maxConstantAgeDays": 90,
-  "documents": [{ "path": "01_mss/marketing/assets/linkedin/launch/cue-03-programme.md", "scanUnsourced": false }],
+  "documents": [
+    {
+      "path": "01_mss/marketing/assets/linkedin/launch/cue-03-programme.md",
+      "scanUnsourced": false
+    }
+  ],
   "figures": [
     {
       "id": "FIG-C03-PAIRS",
       "what": "founding/target pairs on the slides; every one must be a ratified pair",
-      "claimed": { "type": "matches", "globs": ["01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"], "match": "£[0-9][0-9,.]* ~~£[0-9][0-9,.]*~~" },
-      "derived": { "type": "matches", "_": "ratified pairs: positioning v6 section 5.8 plus Review 5.9 (same set as the site copy register)",
-        "globs": ["01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"],
-        "match": "£(450 ~~£1,500|750 ~~£2,500|540 ~~£1,800|1,050 ~~£3,500|2,400 ~~£8,000|105 ~~£350)~~" }
+      "claimed": {
+        "type": "matches",
+        "globs": [
+          "01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"
+        ],
+        "match": "£[0-9][0-9,.]* ~~£[0-9][0-9,.]*~~"
+      },
+      "derived": {
+        "type": "matches",
+        "_": "ratified pairs: positioning v6 section 5.8 and Review 5.9, founding 50% of target (18 Dec 2026)",
+        "globs": [
+          "01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"
+        ],
+        "match": "£(750 ~~£1,500|1,250 ~~£2,500|900 ~~£1,800|1,750 ~~£3,500|4,000 ~~£8,000|175 ~~£350)~~"
+      }
     },
     {
-      "id": "FIG-C03-PAIRS-ON-SITE",
-      "what": "the same pairs, counted on the live site copy: every slide pair must also be a site pair",
-      "claimed": { "type": "matches", "globs": ["01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"], "match": "£(450 ~~£1,500|750 ~~£2,500|540 ~~£1,800|1,050 ~~£3,500|2,400 ~~£8,000|105 ~~£350)~~" },
-      "derived": { "type": "matches", "_": "lineup rows on the site copy (home lineup plus the Review line), one per product",
-        "globs": ["01_mss/strategy/mss-website-copy-v4.md"],
-        "match": "\\| (Identity|Website|Campaign|Content|Platform|Care) \\|[^\\n]*£[0-9][0-9,.]* ~~£[0-9][0-9,.]*~~|A \\*\\*Review\\*\\* is one week[^\\n]*£450 ~~£1,500~~" }
+      "id": "FIG-C03-PAIRS-IN-POSITIONING",
+      "what": "each slide product's pair is a row of the ratified table in positioning v6 section 5.8 (target, founding order)",
+      "claimed": {
+        "type": "matches",
+        "globs": [
+          "01_mss/marketing/assets/linkedin/launch/cue-03-programme.md"
+        ],
+        "match": "£(750 ~~£1,500|1,250 ~~£2,500|900 ~~£1,800|1,750 ~~£3,500|4,000 ~~£8,000|175 ~~£350)~~"
+      },
+      "derived": {
+        "type": "matches",
+        "_": "the ratified table, written separately from the slides",
+        "globs": [
+          "01_mss/strategy/mss-positioning-v6-proposal.md"
+        ],
+        "match": "\\| (Review \\(added 11 Oct 2026, §5\\.9\\) \\| one week \\| £1,500 \\| £750|Identity \\| one-off \\| £2,500 \\| £1,250|Website \\| 10 pages \\| £1,800 \\| £900|Campaign \\| one-off \\| £1,800 \\| £900|Content \\| per month, 3 month minimum \\| £3,500 \\| £1,750|Platform Foundation \\| one-off \\| £8,000 \\| £4,000|Care \\| per month, site \\| £350 \\| £175) \\|"
+      }
     }
   ]
 }

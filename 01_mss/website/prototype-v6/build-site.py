@@ -744,12 +744,12 @@ def ticks(items):
 # ── products ──────────────────────────────────────────────────────────────────
 # (id, name, line, founding, target, unit, time, caption)
 PRODUCTS = [
-    ('identity', 'Identity', 'Who you are, said once and properly.', '750', '2,500', '', '3–4 weeks', 'Sable, self-initiated'),
-    ('website', 'Website', 'A fast site you change yourself.', '540', '1,800', '10 pages', '3–5 weeks', 'Live editing in Stage, Vera demo site'),
-    ('campaign', 'Campaign', 'A guide or quiz people sign up for, and emails that follow up for you.', '540', '1,800', '', '2–3 weeks', 'Guide sign-up to console, Vera demo'),
-    ('content', 'Content', 'Your social channels, kept moving every week.', '1,050', '3,500', '/month', '3-month minimum', 'Carousel builder and checks, Vera demo'),
-    ('platform', 'Platform', 'The system your business actually runs on.', '2,400', '8,000', '', '4–6 weeks', 'The console, Vera demo'),
-    ('care', 'Care', 'Keeping it all running.', '105', '350', '/month, for a site', 'Monthly', 'What Care runs, every month'),
+    ('identity', 'Identity', 'Who you are, said once and properly.', '1,250', '2,500', '', '3–4 weeks', 'Sable, self-initiated'),
+    ('website', 'Website', 'A fast site you change yourself.', '900', '1,800', '10 pages', '3–5 weeks', 'Live editing in Stage, Vera demo site'),
+    ('campaign', 'Campaign', 'A guide or quiz people sign up for, and emails that follow up for you.', '900', '1,800', '', '2–3 weeks', 'Guide sign-up to console, Vera demo'),
+    ('content', 'Content', 'Your social channels, kept moving every week.', '1,750', '3,500', '/month', '3-month minimum', 'Carousel builder and checks, Vera demo'),
+    ('platform', 'Platform', 'The system your business actually runs on.', '4,000', '8,000', '', '4–6 weeks', 'The console, Vera demo'),
+    ('care', 'Care', 'Keeping it all running.', '175', '350', '/month, for a site', 'Monthly', 'What Care runs, every month'),
 ]
 
 
@@ -854,7 +854,7 @@ def product_pages():
              'Brand guidelines, tidied up or written down for the first time', 'A campaign calendar',
              'A plan: what to build, in what order, and what each part costs', 'A call to walk you through it'],
             "The findings, the guidelines, the calendar and the plan. Take them to anyone. You don't have to build any of it with me.",
-            price('450', '1,500', 'one week', big=True), ['Buy any product within 8 weeks and the Review fee comes off it'],
+            price('750', '1,500', 'one week', big=True), ['Buy any product within 8 weeks and the Review fee comes off it'],
             film_figure('review'),
             [],  # no proof shown until the first paid Review is delivered
             "You see the findings in draft and tell me what I've got wrong. The final version only lands once you've said it's right.",
@@ -870,7 +870,7 @@ def product_pages():
              'A tone of voice guide, with examples in your own words', 'Mark, colour, type and imagery rules',
              'A short brand book', 'A starter set of templates and images'],
             'Every source file. The brand book in a format you can edit. A note of every font licence, so nothing surprises you later.',
-            price('750', '2,500', 'one-off · 3–4 weeks', big=True), [],
+            price('1,250', '2,500', 'one-off · 3–4 weeks', big=True), [],
             film_figure('identity'),
             [('prog', 'In progress · Art by Ayesha Johar',
               'A painter\'s brand, built from her own work. The meaning of her name, the line "beauty is a form of resistance", and directions drawn from her paintings. In review with Ayesha now.', 'work-ayesha.html', 'Read the case study', 'ayesha'),
@@ -878,7 +878,7 @@ def product_pages():
               "A musician's brand built from one idea, soft and sharp at once: her name, her look, her album cover and her moving image.", 'work-sable.html', 'Read the case study',
               ('sable-presented', "Sable's homepage on Bone: the wordmark, with london beneath in gold"))],
             'You see each direction on a private link and comment on it there. I refine one. Nothing is final until you say so.',
-            [('Do I need Identity before a Website?', "No. If you already have a brand you're happy with, I build the site around it. If you need both, Opening Night does them as one project: £1,290 founding, £4,300 target."),
+            [('Do I need Identity before a Website?', "No. If you already have a brand you're happy with, I build the site around it. If you need both, Opening Night does them as one project: £2,150 founding, £4,300 target."),
              ('Will you rename my business?', 'Only if you ask. Most people keep their name; the work is in what it says.'),
              ('Do I get the logo files?', 'Every one, in every format, plus the files they came from.')],
             'Start an Identity', 'Identity: who you are, said once and properly | Main Stage Studio',
@@ -890,7 +890,7 @@ def product_pages():
              'Search and AI-search basics: sitemap, structured data, clean addresses', 'Forms that land where you need them',
              'Launch and domain handled'],
             'The code, in your own repository. Your domain. Your content. If you leave, you take all of it.',
-            price('540', '1,800', '10 pages · 3–5 weeks', big=True), ['Extra pages £22.50, target £75, each'],
+            price('900', '1,800', '10 pages · 3–5 weeks', big=True), ['Extra pages £37.50, target £75, each'],
             film_figure('website'),
             [('live', 'Live · PureMed Aesthetics',
               'puremed.uk, live since 30 September 2026. The owner changes her own pages through the same editor as in the clip, plus a consultation quiz and guide sign-ups that feed her client records.', *PM)],
@@ -906,7 +906,7 @@ def product_pages():
             ['A guide or a quiz worth signing up for', 'Its landing and thank-you pages', "Consent wording that says what you'll actually do",
              'A follow-up series of 4 to 6 emails, written with you', 'Ad and social creative for launch', 'Click tracking, so you can see what worked'],
             'The pages, the emails and the list. The people who sign up are your contacts, not mine.',
-            price('540', '1,800', 'one-off · 2–3 weeks', big=True),
+            price('900', '1,800', 'one-off · 2–3 weeks', big=True),
             ['Attaches to a site (yours, or a Website from me) and needs somewhere to send email from (a Platform, or the tool you already use)'],
             film_figure('campaign'),
             [('live', 'Live · PureMed Aesthetics',
@@ -924,7 +924,7 @@ def product_pages():
              'Every piece checked against your rules (claims, regulated words) before you see it',
              'Your approval on every post before it goes anywhere'],
             'Every asset and every source file, delivered to your own storage.',
-            price('1,050', '3,500', '/month · 3-month minimum', big=True), [],
+            price('1,750', '3,500', '/month · 3-month minimum', big=True), [],
             film_figure('content'),
             [('prog', 'In progress · PureMed Aesthetics',
               'The content pipeline is built: posts and carousels drafted in her brand, checked against her rules, waiting for her approval. Publishing starts once her social accounts are connected.', None, None)],
@@ -942,7 +942,7 @@ def product_pages():
              'Migration from your old tools',
              'The data protection paperwork (data map, DPIA, data processing agreement) done as part of the build, not after it'],
             'Your data, in your own space, exportable whenever you want it.',
-            '<p class="label" style="margin-bottom:10px">Foundation</p>' + price('2,400', '8,000', '4–6 weeks', big=True),
+            '<p class="label" style="margin-bottom:10px">Foundation</p>' + price('4,000', '8,000', '4–6 weeks', big=True),
             ['Anything beyond the Foundation is scoped and quoted first'],
             film_figure('platform'),
             [('live', 'Live · PureMed Aesthetics',
@@ -961,7 +961,7 @@ def product_pages():
             "For anyone who'd rather run the business than the hosting.",
             ['Hosting', 'Backups', 'Security updates', 'Email sending', 'Small changes when you ask', 'A monthly check, written up in plain English'],
             "Everything you owned before. Care doesn't lock anything in: stop it and your site, code and data stay yours.",
-            price('105', '350', '/month · for a site', big=True), ['With a Platform: priced when we scope it'],
+            price('175', '350', '/month · for a site', big=True), ['With a Platform: priced when we scope it'],
             film_figure('care'),
             [('live', 'Live · PureMed Aesthetics',
               'Hosting, backups and updates run this way since puremed.uk went live on 30 September 2026.', None, None)],
@@ -973,10 +973,10 @@ def product_pages():
             'Hosting, backups, security updates, email sending, small changes and a monthly check, for a fixed monthly price.')
 
 def pricing():
-    rows = [('Review', 'one week', '450', '1,500'), ('Identity', 'one-off', '750', '2,500'), ('Website', '10 pages', '540', '1,800'),
-            ('Extra page', 'each, beyond 10', '22.50', '75'), ('Campaign', 'one-off', '540', '1,800'),
-            ('Content', 'per month, 3-month minimum', '1,050', '3,500'), ('Platform Foundation', 'one-off', '2,400', '8,000'),
-            ('Care', 'per month, for a site', '105', '350'), ('Opening Night (Identity + Website)', 'one-off', '1,290', '4,300')]
+    rows = [('Review', 'one week', '750', '1,500'), ('Identity', 'one-off', '1,250', '2,500'), ('Website', '10 pages', '900', '1,800'),
+            ('Extra page', 'each, beyond 10', '37.50', '75'), ('Campaign', 'one-off', '900', '1,800'),
+            ('Content', 'per month, 3-month minimum', '1,750', '3,500'), ('Platform Foundation', 'one-off', '4,000', '8,000'),
+            ('Care', 'per month, for a site', '175', '350'), ('Opening Night (Identity + Website)', 'one-off', '2,150', '4,300')]
     table = ('<table class="table"><thead><tr><th>Product</th><th>Unit</th><th>Founding</th><th>Target</th></tr></thead><tbody>'
              + ''.join(f'<tr><td>{n}</td><td class="u">{u}</td><td class="f">£{f}</td><td class="t"><s>£{t}</s></td></tr>' for n, u, f, t in rows)
              + '</tbody></table>')
