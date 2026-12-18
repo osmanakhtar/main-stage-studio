@@ -26,7 +26,8 @@ PAGES = [("index.html", "index", "Home"), ("review.html", "review", "Review"), (
          ("how-it-works.html", "how-it-works", "How it works"), ("work.html", "work", "Work"),
          ("work-puremed.html", "work-puremed", "Work: PureMed"), ("work-ayesha.html", "work-ayesha", "Work: Ayesha"),
          ("work-sable.html", "work-sable", "Work: Sable"), ("work-conveyancing.html", "work-conveyancing", "Work: Conveyancing"),
-         ("work-accountancy.html", "work-accountancy", "Work: Accountancy"), ("work-clinic.html", "work-clinic", "Work: Clinic"), ("about.html", "about", "About"), ("start.html", "start", "Start")]
+         ("work-accountancy.html", "work-accountancy", "Work: Accountancy"), ("work-clinic.html", "work-clinic", "Work: Clinic"), ("about.html", "about", "About"), ("start.html", "start", "Start"),
+         ("privacy.html", "privacy", "Privacy"), ("terms.html", "terms", "Terms")]
 IDS = {f[:-5]: pid for f, pid, _ in PAGES}
 
 

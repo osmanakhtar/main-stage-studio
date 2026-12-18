@@ -19,3 +19,16 @@ RewriteRule ^ https://mainstagestudio.co.uk%{REQUEST_URI} [R=301,L,NE]
 # 2. Folder paths without the slash: add it ourselves, on https (added 17 Dec 2026).
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.*[^/])$ https://mainstagestudio.co.uk/$1/ [R=301,L,NE]
+
+# 3. Headers (site review 18 Dec 2026, 01_mss/website/mss-site-review-2026-12.md).
+# Pages and crawl files revalidate after five minutes, so Varnish and browsers don't hold a page whose
+# films were replaced at the last deploy. Assets keep the one-year cache Cloudways gives them: their
+# names carry a content hash, so a new file is a new URL.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>

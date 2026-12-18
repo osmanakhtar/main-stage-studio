@@ -52,7 +52,9 @@ footer .grid{display:grid;gap:32px}
 .flinks a{color:var(--rig);text-decoration:none;min-height:44px;min-width:44px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
 .flinks a:hover{color:var(--house)}
 .inline-link{display:inline-block;padding:12px 0;margin:-12px 0}
-footer .small{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .small{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer .small a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+footer .small a:hover{color:var(--house)}
 /* buttons */
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 /* CTAs (12 Oct): the fill wipes in from the left, the arrow takes a bow (out right, back in left),
@@ -388,9 +390,9 @@ section.light{padding:clamp(48px,6vw,88px) 0}
 <footer><div class="wrap">
   <div class="grid">
     <div><p class="d2">Run the show.</p><p class="muted" style="margin-top:16px">Main Stage Studio. Founded and run by Os Akhtar.</p></div>
-    <ul class="flinks"><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="start.html">Start</a></li></ul>
+    <ul class="flinks"><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="start.html">Start a project</a></li></ul>
   </div>
-  <div class="small label"><span>Privacy · Terms</span><span>mainstagestudio.co.uk</span></div>
+  <div class="small label"><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span><span>mainstagestudio.co.uk</span></div>
 </div></footer>
 <script>
 (function(){

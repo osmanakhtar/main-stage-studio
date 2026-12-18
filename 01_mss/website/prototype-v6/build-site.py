@@ -105,7 +105,9 @@ footer .grid{display:grid;gap:32px}
 .flinks a{color:var(--rig);text-decoration:none;min-height:44px;min-width:44px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
 .flinks a:hover{color:var(--house)}
 .inline-link{display:inline-block;padding:12px 0;margin:-12px 0}
-footer .small{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .small{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer .small a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+footer .small a:hover{color:var(--house)}
 /* buttons */
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 /* CTAs (12 Oct): the fill wipes in from the left, the arrow takes a bow (out right, back in left),
@@ -602,9 +604,9 @@ def page(fname, title, desc, body, light=False):
 <footer><div class="wrap">
   <div class="grid">
     <div><p class="d2">Run the show.</p><p class="muted" style="margin-top:16px">Main Stage Studio. Founded and run by Os Akhtar.</p></div>
-    <ul class="flinks"><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="start.html">Start</a></li></ul>
+    <ul class="flinks"><li><a href="pricing.html">Pricing</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="start.html">Start a project</a></li></ul>
   </div>
-  <div class="small label"><span>Privacy · Terms</span><span>mainstagestudio.co.uk</span></div>
+  <div class="small label"><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span><span>mainstagestudio.co.uk</span></div>
 </div></footer>
 <script>{JS}</script>
 </body>
@@ -1185,12 +1187,12 @@ def start():
         '<div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization"></div></div>'
         '<div class="two"><div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>'
         '<div class="field"><label for="f-site">Website, if you have one (optional)</label><input id="f-site" name="website" type="url" inputmode="url"></div></div>'
-        '<div class="field"><label for="f-what">What\'s going on?</label><p class="hint" id="f-what-hint">A few lines is plenty. What\'s not working, and what you\'d like instead.</p>'
+        '<div class="field"><label for="f-what">What\'s going on?</label><p class="hint" id="f-what-hint">A few lines is plenty. What\'s not working, and what you\'d like instead. Please leave out details about your own clients or patients.</p>'
         '<textarea id="f-what" name="what" aria-describedby="f-what-hint"></textarea></div>'
         '<div class="field"><label for="f-when">When do you need it?</label><select id="f-when" name="when">'
         '<option>As soon as possible</option><option>In the next three months</option><option>Just looking</option></select></div>'
         f'<div><button class="btn primary" type="submit">Send {ARROW}</button>'
-        '<p class="muted" style="margin-top:14px;font-size:14px">I\'ll use these details to reply to you and nothing else. Sending opens your own email app, addressed to hello@mainstagestudio.co.uk.</p></div>'
+        '<p class="muted" style="margin-top:14px;font-size:14px">I\'ll use these details to reply to you and, if we work together, to run the project (<a class="inline-link" href="privacy.html">privacy</a>). Sending opens your own email app, addressed to hello@mainstagestudio.co.uk.</p></div>'
         '</form>'
         '<div class="done" role="status"><p class="d3">Nearly there.</p><p class="muted" style="margin-top:10px">Your email app should have opened with this ready to send. If it didn\'t, write to <a class="inline-link" href="mailto:hello@mainstagestudio.co.uk">hello@mainstagestudio.co.uk</a>. Every enquiry gets a reply within two working days. If it\'s simpler to talk, the reply will include a link to book a Soundcheck.</p></div>'
     )
@@ -1201,5 +1203,58 @@ def start():
     page('start.html', 'Start a project | Main Stage Studio', 'Tell me what you need. I reply within two working days.', body)
 
 
-home(); product_pages(); pricing(); how(); work(); puremed(); cases(); about(); start()
+def legal():
+    """Privacy notice and site terms (18 Dec 2026, site review 1.6). DRAFT until Os signs off the wording:
+    the controller line, retention period and legal-entity details are his calls (see mss-site-review-2026-12.md)."""
+    def doc(fname, label, h1, intro, parts, title, desc):
+        body = sec('intro', f'<p class="label">{label}</p><h1 class="d1" style="margin-top:20px;font-size:clamp(48px,8vw,120px)">{h1}</h1>'
+                            f'<p class="lede" style="margin-top:28px;max-width:60ch">{intro}</p>', 'first')
+        for i, (head, paras) in enumerate(parts):
+            body += sec(f'p{i + 1}', f'<div class="split"><div><p class="label">{head}</p></div><div class="body">'
+                                     + ''.join(f'<p>{x}</p>' for x in paras) + '</div></div>')
+        page(fname, title, desc, body)
+
+    mail = '<a class="inline-link" href="mailto:hello@mainstagestudio.co.uk">hello@mainstagestudio.co.uk</a>'
+    doc('privacy.html', 'Privacy', 'What this site keeps about you.',
+        'Very little. No cookies, no advertising trackers, no profile of you. Here is what that means, in plain words. Last updated 18 December 2026.',
+        [('Who is responsible',
+          [f'Main Stage Studio, founded and run by Os Akhtar, is responsible for the personal data described here. Write to {mail} about anything on this page.']),
+         ('If you send an enquiry',
+          ['The Start form opens your own email app. Nothing you type is sent to this website or stored by it. If you send the email, I receive your name, your email address and whatever else you chose to write: your business, your website, what you need and when.',
+           'I use it to reply to you, and if we work together, to run the project. The legal basis is my legitimate interest in answering enquiries, and the steps you asked for before a contract.',
+           'Email is held in Google Workspace. If we don\'t go on to work together, I delete your enquiry within two years of our last contact.']),
+         ('Visitor numbers',
+          ['To see which pages are read and which links bring people here, this site uses Plausible Analytics, hosted in the EU. Plausible sets no cookies and stores nothing on your device. It counts visits without recording who you are: your IP address is used only to work out a daily visitor count and is not stored. The legal basis is my legitimate interest in knowing which pages are useful.',
+           'It also records a small number of events, such as which product you click "Start" from and whether the Start form was submitted (which opens your email app), with no personal details attached.']),
+         ('Hosting',
+          ['The site is hosted by Cloudways on DigitalOcean servers in London. The server keeps logs of requests, including IP addresses, for a short period to keep the site secure and running. The legal basis is my legitimate interest in keeping the site secure.',
+           'Fonts and films are served from this site\'s own server, so loading a page sends nothing to Google. The one exception is the working booking engine demo linked from the case studies, which loads its fonts from Google Fonts, so Google sees your IP address if you open it. Apart from that, the only outside service that sees a visit is Plausible, described above.']),
+         ('Who else handles it',
+          ['These services process data for me: Google Workspace (email), Cloudways and DigitalOcean (hosting) and Plausible (visitor numbers). Each acts only on my instructions.',
+           'Google, Cloudways and DigitalOcean are owned outside the UK, so your data may be processed outside the UK. Where it is, it is covered by the safeguards in each provider\'s data processing terms. Write to me for the details.']),
+         ('On your device',
+          ['No cookies. One item in your browser\'s session storage remembers that you have already seen the opening light sequence on this visit, so it doesn\'t replay on every page. It holds no personal data and is cleared when you close the tab.']),
+         ('Your rights',
+          [f'You can ask for a copy of what I hold about you, ask me to correct it, delete it or limit how I use it, ask for it in a form you can take elsewhere, or object to how I use it. Write to {mail} and I\'ll reply within one month.',
+           'You don\'t have to send me anything. I need your name and email address to reply to an enquiry; everything else is up to you.',
+           'If you\'re unhappy with how I\'ve handled your data, you can complain to the Information Commissioner\'s Office at <a class="inline-link" href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.'])],
+        'Privacy | Main Stage Studio', 'No cookies and no advertising trackers. Visitor numbers without names, and only the enquiries you choose to send.')
+
+    doc('terms.html', 'Terms', 'Using this site.',
+        'The short version: read it, share it, link to it. The client work shown belongs to the clients it was made for. Last updated 18 December 2026.',
+        [('Prices',
+          ['Every price on this site is in pounds sterling and is the price I charge. Founding prices apply to the first three clients on each product, as each product page says.',
+           'Nothing on the site is a contract. Before any work starts you get a written proposal with the scope, the price and the timings, and the project runs on that.']),
+         ('Work shown',
+          ['Case studies show real client work with the client\'s permission, and demo work built to show a product. Demo work is labelled as a demo; any people and records in it are fictional.',
+           'Client names, brands, images and words belong to those clients. Please don\'t copy them.']),
+         ('This site',
+          ['The words, films and design of this site belong to Main Stage Studio. You\'re welcome to link to any page and quote short passages with a link back.',
+           'I aim to keep the site accurate and running, but can\'t promise it will always be available or free of errors. Links to other sites are there to help; I\'m not responsible for what\'s on them.']),
+         ('The law',
+          [f'These terms are governed by the law of England and Wales.', f'Questions? Write to {mail}.'])],
+        'Terms | Main Stage Studio', 'Terms of use for mainstagestudio.co.uk: prices, the work shown, and how you can use the site.')
+
+
+home(); product_pages(); pricing(); how(); work(); puremed(); cases(); about(); start(); legal()
 print('built:', ', '.join(sorted(f for f in os.listdir(HERE) if f.endswith('.html'))))
