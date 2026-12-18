@@ -384,6 +384,12 @@ section.light{padding:clamp(48px,6vw,88px) 0}
 </style>
 <script>try{if(!sessionStorage.getItem('mss-lights')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('lights-pre')}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://mainstagestudio.co.uk/#studio","name":"Main Stage Studio","url":"https://mainstagestudio.co.uk/","logo":"https://mainstagestudio.co.uk/apple-touch-icon.png","email":"hello@mainstagestudio.co.uk","slogan":"Run the show.","founder":{"@type":"Person","@id":"https://mainstagestudio.co.uk/about/#os","name":"Os Akhtar"},"areaServed":{"@type":"Country","name":"United Kingdom"}}]}</script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-5aVv8yHkipJ39IWPw5biS.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -550,5 +556,12 @@ section.light{padding:clamp(48px,6vw,88px) 0}
   }
 })();
 </script>
+<script>(function(){
+function t(n,p){if(typeof window.plausible==='function')window.plausible(n,{props:p})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/start/"]');if(!a)return;
+var m=a.getAttribute('href').match(/[?&]p=([a-z-]+)/);t('Start click',{product:m?m[1]:'none',from:location.pathname})});
+var f=document.querySelector('form.form');if(f)f.addEventListener('submit',function(){if(!f.checkValidity())return;
+var n=[].map.call(f.querySelectorAll('input[name=need]:checked'),function(x){return x.value}).join(',')||'not-sure-yet';
+t('Start form submitted',{needs:n})})})();</script>
 </body>
 </html>

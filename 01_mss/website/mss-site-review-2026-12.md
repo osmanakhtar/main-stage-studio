@@ -9,7 +9,7 @@
 
 ## Status
 
-**Built 18 Dec 2026 on branch `mss-site-visibility` (worktree `~/workspace/.worktrees/mss-site-visibility`), not deployed.** Done: 0.1 asset retention and 0.2 HTML cache header; 1.1 to 1.4; 1.6 drafted (Privacy and Terms, awaiting Os); 1.9; 2 wired (needs the Plausible snippet); 3.1 to 3.4 and 3.6. Corrections to the findings below: 1.6, the booking prototype already had `noindex`; 3.2, four of the old font files are used by Sable's demo site (`/work/sable/site/`), so only the ten unused ones were deleted.
+**Built 18 Dec 2026 on branch `mss-site-visibility` (worktree `~/workspace/.worktrees/mss-site-visibility`), not deployed.** Done: 0.1 asset retention and 0.2 HTML cache header; 1.1 to 1.4; 1.6 drafted (Privacy and Terms, awaiting Os); 1.9; 2 done (Plausible trial set up 18 Dec: snippet in `prototype-v6/plausible-snippet.html`, goals `Start click` and `Start form submitted`, properties `product`, `from`, `needs`, outbound links on; check the plan includes custom properties before the 30-day trial ends); 3.1 to 3.4 and 3.6. Corrections to the findings below: 1.6, the booking prototype already had `noindex`; 3.2, four of the old font files are used by Sable's demo site (`/work/sable/site/`), so only the ten unused ones were deleted.
 
 Local Lighthouse (mobile, home, unthrottled local server, so compression and cache audits don't apply): performance 90, accessibility 100, best practices 100, SEO 100; FCP 1.1 s (was 3.0 s live). LCP stays about 3.5 s: the hero is held by the opening light sequence (`lights-pre`, about 1.5 s), a design choice, not a loading problem.
 
