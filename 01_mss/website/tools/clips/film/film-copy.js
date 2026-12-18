@@ -32,7 +32,7 @@ ${FOOT}`,
 };
 (async () => { const b = await chromium.launch(); const ctx = await b.newContext({ storageState: process.argv[2] }); const p = await ctx.newPage();
   for (const id of ["01-guide","02-why-tired","03-not-more-filler","04-assessment","05-reassurance","06-final-reminder"]) {
-    await p.goto("http://localhost:3451/console/vera/emails/" + id); await p.waitForLoadState("networkidle");
+    await p.goto("http://localhost:3461/console/vera/emails/" + id); await p.waitForLoadState("networkidle");
     const subj = (await p.inputValue("input[name=subject]")).replace(/^\[DRAFT\]\s*/, "");
     await p.fill("input[name=subject]", subj);
     if (BODY[id]) await p.fill("textarea[name=body]", BODY[id]);

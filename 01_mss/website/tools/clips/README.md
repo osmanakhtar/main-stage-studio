@@ -326,3 +326,16 @@ session's) is never touched:
 | Content checks | `record-pipeline.js` | `pipeline-terminal.html` | Verbatim lint output, re-run 10 Oct; the preview step is not shown (re-running it rewrites tracked client files) |
 
 The Vera demo site lives in `01_mss/demo-clinic/vera/site/` (`build-site.py`, `stage-publish.py`); its form wording is read from the platform's consent files.
+
+## Console films: what changed on 18 Dec 2026
+
+- The console scenes (Campaign, Platform, and the hero film's Vera still) are captured in the console's
+  **dark mode**, which is MSS's own v6 look. Light mode wears the clinic's colours and stays theirs.
+- Filming runs on **:3461** from a studio-platform worktree at `~/workspace/.worktrees/sp-film`
+  (its `.env.sandbox` names `studio_film_sandbox` and `PORT=3461`). Another session's server used :3451.
+  The Vera demo site's guide form posts to :3461 for the same reason (`build-site.py --platform`).
+- `film/film-setup.sh` now migrates the copy before starting the server, and runs
+  `film/film-reset-hannah.sql`, which removes the fictional filmed sign-up if the copy inherited one
+  (it refuses to run on any database but `studio_film_sandbox`).
+- Vera's filming DPIA has B10.4 (reading what an old system won't export): the importer requires it.
+- Campaign runs at Vera's real weekly marketing limit (2); no override.

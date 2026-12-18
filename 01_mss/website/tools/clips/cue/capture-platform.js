@@ -15,7 +15,7 @@ const { execFileSync } = require('child_process');
 
 const DATA = process.argv[2];
 if (!DATA || !fs.existsSync(path.join(DATA, 'import-commit.txt'))) { console.error('usage: node capture-platform.js <data folder with import-commit.txt>'); process.exit(2); }
-const CONSOLE = 'http://localhost:3451/console/vera';
+const CONSOLE = 'http://localhost:3461/console/vera';
 const STATE = '/tmp/mss-film-console-state.json';
 const OUT = path.join(__dirname, 'frames-platform');
 const W = 1440, H = 1800;
@@ -64,7 +64,7 @@ const termHtml = n => brandPage(`<div class="term">${termLines.slice(0, n).join(
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, storageState: STATE });
-  await ctx.addInitScript(() => { try { localStorage.setItem('console-theme', 'light'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('console-theme', 'dark'); } catch (e) {} });
   const page = await ctx.newPage();
   const frames = [];
   let n = 0;

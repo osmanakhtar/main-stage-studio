@@ -30,7 +30,7 @@ const texts: Record<string, string> = {
   "B7.4": "Fictional clinic: not registered (ZB000000 used as a placeholder in the sandbox).",
   "B9.1": "No.",
 };
-const ynu: Record<string, string> = { "B10.1": "yes", "B10.3": "no", "B2.1": "yes", "B3.3": "yes", "B3.4": "yes", "B4.3": "no", "B4.4": "no", C7: "no" };
+const ynu: Record<string, string> = { "B10.1": "yes", "B10.3": "no", "B10.4": "yes", "B2.1": "yes", "B3.3": "yes", "B3.4": "yes", "B4.3": "no", "B4.4": "no", C7: "no" };
 const art9 = ARTICLE9_CONDITIONS.find((c: string) => c.includes("9(2)(h)")) ?? ARTICLE9_CONDITIONS[0];
 
 await saveDpiaDraft(t.id, owner as any, "film", at, (d: any) => {

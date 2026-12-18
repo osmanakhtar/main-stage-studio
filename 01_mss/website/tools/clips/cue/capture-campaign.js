@@ -3,10 +3,10 @@
    booked and the series stops itself. Captured frame by frame.
 
    Filming setup (local only; never app.puremed.uk):
-     SERVER_DIR=<sp worktree>/service bash ../film/film-setup.sh   (fresh studio_film_sandbox, console on :3451)
+     SERVER_DIR=<sp worktree>/service bash ../film/film-setup.sh   (fresh studio_film_sandbox, console on :3461)
      (cd <sp worktree>/service && npm run sandbox:migrate)          (if the copy is behind the code)
      publish a filming copy of tenants/vera with sending.mode "test", test_allowlist
-       ["hannah.demo@example.com"] and day_ms 30000 (one Vera day = 30 seconds), then restart :3451.
+       ["hannah.demo@example.com"] and day_ms 30000 (one Vera day = 30 seconds), then restart :3461.
        The platform refuses day_ms in live mode; test mode is what makes it valid.
      node capture-campaign.js
    Emails go to <sp worktree>/service/outbox-sandbox as files and are never sent. Hannah is a
@@ -17,9 +17,9 @@ const path = require('path');
 const fs = require('fs');
 const { execFileSync, spawn } = require('child_process');
 
-const SITE = 'http://localhost:4322', CONSOLE = 'http://localhost:3451/console/vera';
-const SITE_DIR = '/Users/osmanakhtar/workspace/.worktrees/mss-v6-copy/01_mss/demo-clinic/vera/site';
-const OUTBOX = '/Users/osmanakhtar/workspace/.worktrees/sp-v6-reskin/service/outbox-sandbox';
+const SITE = 'http://localhost:4322', CONSOLE = 'http://localhost:3461/console/vera';
+const SITE_DIR = path.resolve(__dirname, '../../../../demo-clinic/vera/site');
+const OUTBOX = '/Users/osmanakhtar/workspace/.worktrees/sp-film/service/outbox-sandbox';
 const STATE = '/tmp/mss-film-console-state.json';
 const OUT = path.join(__dirname, 'frames-campaign');
 const NAME = 'Hannah', EMAIL = 'hannah.demo@example.com';
@@ -30,7 +30,7 @@ const W = 1440, H = 1700;
 const up = url => { try { execFileSync('curl', ['-s', '-f', '-o', '/dev/null', '--max-time', '2', url]); return true; } catch { return false; } };
 
 (async () => {
-  if (!up(CONSOLE + '/login')) throw new Error('the filming console is not running on :3451 (see the setup above)');
+  if (!up(CONSOLE + '/login')) throw new Error('the filming console is not running on :3461 (see the setup above)');
   if (!up(SITE + '/guide-opt-in.html')) {
     spawn('python3', ['-m', 'http.server', '4322'], { cwd: SITE_DIR, detached: true, stdio: 'ignore' }).unref();
     for (let i = 0; i < 20 && !up(SITE + '/guide-opt-in.html'); i++) await new Promise(r => setTimeout(r, 300));
@@ -40,7 +40,7 @@ const up = url => { try { execFileSync('curl', ['-s', '-f', '-o', '/dev/null', '
 
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, storageState: STATE });
-  await ctx.addInitScript(() => { try { localStorage.setItem('console-theme', 'light'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('console-theme', 'dark'); } catch (e) {} });
   const page = await ctx.newPage();
   const frames = [];
   let n = 0, t0 = null;

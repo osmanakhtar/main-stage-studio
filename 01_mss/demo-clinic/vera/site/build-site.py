@@ -5,7 +5,7 @@ Vera is a fictional clinic (see ../vera-brand-identity.md). This site exists so 
 film its tools on a client-shaped site without touching a real client. Every page says so
 in the footer.
 
-    python3 build-site.py [--platform http://localhost:3451]
+    python3 build-site.py [--platform http://localhost:3461]
 
 Writes *.html beside this script and copies the Vera photos into assets/. The guide form
 posts to the studio-platform form endpoint for tenant vera (forms/guide-opt-in.json);
@@ -17,7 +17,7 @@ import html, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERA = os.path.dirname(HERE)
 TENANT = '/Users/osmanakhtar/workspace/studio-platform/tenants/vera'
-PLATFORM = sys.argv[sys.argv.index('--platform') + 1] if '--platform' in sys.argv else 'http://localhost:3451'
+PLATFORM = sys.argv[sys.argv.index('--platform') + 1] if '--platform' in sys.argv else 'http://localhost:3461'
 e = html.escape
 
 def consent(name):
