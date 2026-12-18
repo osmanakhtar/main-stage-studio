@@ -68,8 +68,8 @@ h1{position:absolute;left:64px;right:64px;top:128px;height:${FILM_Y - 128 - 28}p
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-loop', '1', '-i', frame, '-i', film, '-i', STING,
       '-filter_complex',
       `[1:v]scale=${W}:${FILM_H}:flags=lanczos,setsar=1,fps=30[a];[2:v]scale=${W}:${FILM_H}:flags=lanczos,setsar=1,fps=30[b];` +
-      `[a][b]concat=n=2:v=1:a=0[f];[0:v][f]overlay=0:${FILM_Y}:shortest=1,format=yuv420p[v]`,
-      '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', '-r', '30', out]);
+      `[a][b]concat=n=2:v=1:a=0[f];[0:v][f]overlay=0:${FILM_Y}:shortest=1,scale=out_range=tv,format=yuv420p[v]`,
+      '-map', '[v]', '-c:v', 'libx264', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', '-r', '30', out]);
     const cover = path.join(outDir, `cue-${id}-cover.png`);
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(c.poster || 1), '-i', out, '-frames:v', '1', cover]);
     fs.unlinkSync(frame);
