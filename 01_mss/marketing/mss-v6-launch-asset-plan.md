@@ -1,9 +1,9 @@
 ---
-status: proposal
+status: approved (18 Dec 2026)
 owner: osman
 updated: 2026-10-16
-next: Osman picks the concept (section 2) and answers the open calls (section 7); then build the gaps in section 5
-blocked_on: Osman
+next: build Cue 01, 03 and 04 for the LinkedIn page; Cue 01 posts Monday 21 Dec 2026
+blocked_on: none
 ---
 
 # MSS v6 launch: visual asset plan
@@ -133,6 +133,8 @@ That makes 15 cues over three weeks plus the profile set. It is denser than the 
 6. Install the MSS edition (`carousel-studio/dist/mss/`) to Applications and load the kit into it for posting.
 
 ## 7. Open calls for Osman
+
+**Answered 18 Dec 2026 (decisions log):** 1. B, the Cue Sheet, with C as the stance. 2. No on-camera content; Cue 15 is dropped. 3. Ayesha may be named; pillars.json updated. 4. Cue 01 posts Monday 21 December 2026.
 
 1. Concept: B with C (recommended), or A or C on its own.
 2. On-camera founder content (Cue 15): the August social plan excluded talking heads. The 13 Oct founder-led framing and the portrait on /about point the other way. Include it or keep it out?
