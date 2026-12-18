@@ -23,7 +23,7 @@
 >
 > Ten pages, copy written in your voice, live editing, search basics, launch and domain handled. The code lives in your own repository, so you can leave whenever you like and take it with you.
 >
-> 3 to 5 weeks · £540 founding · £1,800 target
+> 3 to 5 weeks · £900 founding · £1,800 target
 
 **What it does:** nouns first, then the promise that makes it different (you own it), then the facts in mono. No "solutions", no "digital presence".
 
@@ -56,7 +56,7 @@
 
 > Here's what I'd build. A Website first: ten pages, your words, live editing. Then, once it's running, a Campaign around your guide, because that's where your enquiries come from.
 >
-> Founding price for the Website is £540. I'll show you everything on one private link before it's real, and nothing goes live until you give the cue.
+> Founding price for the Website is £900. I'll show you everything on one private link before it's real, and nothing goes live until you give the cue.
 
 **What it does:** says what, why and how much in the order a client asks. Uses the cue line once, where it means something.
 
