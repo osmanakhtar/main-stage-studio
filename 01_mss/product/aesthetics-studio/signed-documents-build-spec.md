@@ -169,7 +169,8 @@ sign-off its template version requires exists. Faces documents never count.
 
 - **File store (S1).** v0.1 leaned to the database. Faces' photos and attachments, and new attachments, now come
   in, so **option B is recommended: DigitalOcean Spaces in London**, private bucket, versioning on, the app's key
-  unable to delete, about $5 a month for 250 GB. Fallback if London isn't offered: files in the London Postgres,
+  unable to delete (reversed 18 Dec 2026, booking spec call u: Spaces keys are only Read or Read/Write/Delete per
+  bucket, so the app has one key limited to its bucket, with delete for retention removal), about $5 a month for 250 GB. Fallback if London isn't offered: files in the London Postgres,
   watching its disk. Either way, read only through the console with an access event, never a public URL.
 - **PDF rendering** with `pdf-lib` in the service, not a headless browser (1 GiB container; same input, same bytes,
   so the hash means something). The PDF holds the text as shown, each clause and its tick time, the answers, every

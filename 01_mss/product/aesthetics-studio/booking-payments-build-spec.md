@@ -10,6 +10,15 @@ Faces has to go before booking is live, Nafisa keeps bookings in a spreadsheet f
 `signed-documents-build-spec.md`, which owns every form a patient signs; this spec owns the diary, the booking and the
 money.*
 
+**18 Dec 2026 (Osman):** cutover stays about **31 Dec 2026** (B12); Faces is free with no notice period, and if
+anything isn't ready the spreadsheet fallback above applies. Forward bookings re-entered by hand (few), so slice 8
+isn't run for PureMed and calls (ii) to (mm) don't apply to it. Calls (k) to (tt) accepted except: **(w) changed**,
+confirmations and refund emails always send, C-12 stops reminders only; **(s) changed**, B8.11 required before the
+DPIA can be signed; **(u) changed, then settled 18 Dec 2026**: DigitalOcean Spaces keys are only Read or Read/Write/Delete per bucket, so a key that writes but can't delete doesn't exist; one limited key, scoped to the clinic's bucket only, with Read/Write/Delete (signed-documents spec S1's "unable to delete" reversed). Built 18 Dec on `signed-docs-1` (uncommitted): (w) booking notices are transactional steps, C-12 skips reminders only, publish refuses a booking series that breaks this; (s) B8.11 required in `tenants/puremed/dp/extra-questions.json`; DEP-002's count changed to late cancellations by the client **and no-shows**, for appointments in the last 12 months (`MISSED_WINDOW_MONTHS`, `diary.ts` `personHistory`), matching B5 and Nafisa's 18 Dec answer; it had counted late cancellations over all time;
+**(kk)** checked against Nafisa's prices; **(p)** left to the design review. `rule-trace.json` to be extended
+(payments and webhooks, retention, signed-document requirements, forward import) before Osman ratifies it. Ordered
+go-live list: `puremed-booking-go-live.md` (this folder).
+
 ## 1. What this builds
 
 1. **A treatment catalogue with rules**: duration, buffers, price, deposit, cancellation policy and what each
