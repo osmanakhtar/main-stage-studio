@@ -28,7 +28,7 @@ Cue 02 (founder intro) is a personal-profile post, not a page post, so it is not
 >
 > Main Stage Studio builds the brand, website, content and systems a business runs on, then hands over the controls.
 >
-> Everything in the film is real work except one part, and the film says which. Ayesha Johar's identity, still in progress. PureMed Aesthetics' website and posts, live since 30 September 2026. The follow-up emails belong to a demo clinic.
+> Everything in the film is real work except one part, and the film says which. Ayesha Johar's identity is still in progress. PureMed Aesthetics' website and posts have been live since 30 September 2026. The follow-up emails belong to a demo clinic.
 >
 > Nothing goes live until you give the cue.
 >
@@ -50,7 +50,7 @@ Cue 02 (founder intro) is a personal-profile post, not a page post, so it is not
 
 > Ayesha Johar paints. So her identity started with the paintings, not a mood board.
 >
-> The colours came out of her canvases. The tone came from her family name and what it means to her. Five directions for her website came out of both.
+> The colours came out of her canvases. Her name became the lettering. Five directions for her website came out of those.
 >
 > It's still in progress. Every direction sits on one private link she can open and compare, and nothing goes live until she gives the cue.
 >
