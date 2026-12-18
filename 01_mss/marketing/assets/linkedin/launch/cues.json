@@ -1,0 +1,20 @@
+{
+  "_note": "Stage frame spec for the v6 social launch (mss-v6-launch-asset-plan.md). Render: node ../../../../website/tools/clips/cue/stage-frame.js cues.json 01 04",
+  "outDir": ".",
+  "cues": {
+    "01": {
+      "label": "Cue 01 · Source to stage",
+      "title": "Run the show.",
+      "caption": "Ayesha Johar's identity, PureMed's website and posts, and a demo clinic's follow-up emails. All from one studio.",
+      "film": "hero-cue-v2.mp4",
+      "poster": 2.5
+    },
+    "04": {
+      "label": "Cue 04 · Identity",
+      "title": "Ayesha Johar.",
+      "caption": "Her paintings, her name and five directions for her website. An identity, still in progress.",
+      "film": "ayesha-cue.mp4",
+      "poster": 6.5
+    }
+  }
+}
