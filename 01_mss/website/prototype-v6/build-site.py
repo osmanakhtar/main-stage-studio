@@ -993,7 +993,7 @@ def pricing():
             ('What if I start with a Review?', 'Buy any product within 8 weeks and the Review fee comes off it.')]) + '</div>')
         + start_band('Know what you need?', 'Start a project', 'start.html')
     )
-    page('pricing.html', 'Pricing | Main Stage Studio', "Every product's price, on one page. Founding prices for the first three clients on each product.", body)
+    page('pricing.html', 'Pricing | Main Stage Studio', "Every price on one page: Review, Identity, Website, Campaign, Content, Platform and Care. Founding prices for each product's first three clients.", body)
 
 
 def how():
@@ -1011,7 +1011,7 @@ def how():
             for k, h, p, m in steps) + '</div>')
         + start_band('Start with the Soundcheck.', 'Start a project', 'start.html')
     )
-    page('how-it-works.html', 'How it works | Main Stage Studio', 'Soundcheck, Rehearsal, Your cue, Showtime, The run. Nothing goes live until you approve it.', body)
+    page('how-it-works.html', 'How it works | Main Stage Studio', 'Soundcheck, Rehearsal, Your cue, Showtime, The run. One free call, one private link to review everything, and nothing goes live until you approve it.', body)
 
 
 def work():
@@ -1042,7 +1042,7 @@ def work():
                      '<p class="lede muted" style="margin-top:24px">Live means a paying client is using it today. Demo means a fictional client, built to show how something works.</p>', 'first')
         + sec('grid', f'<div class="filters" role="group" aria-label="Filter by product">{filt}</div><div class="cards">{grid}</div>')
     )
-    page('work.html', 'Work | Main Stage Studio', 'Live client work, work in progress, self-initiated pieces and labelled demos.', body)
+    page('work.html', 'Work | Main Stage Studio', 'Live client work, work in progress, self-initiated pieces and labelled demos: brands, websites, campaigns and the systems behind them.', body)
 
 
 def puremed():
@@ -1173,7 +1173,7 @@ def about():
         + sec('close', f'<div class="split" style="align-items:center"><h2 class="d2">If what you\'re building matters to you, it matters here.</h2>'
                        f'<div class="ctas"><a class="btn primary" href="start.html">Start a project {ARROW}</a></div></div>')
     )
-    page('about.html', 'About Os Akhtar | Main Stage Studio', "Twenty years building systems that weren't allowed to fail. Now the same standard, for founders.", body)
+    page('about.html', 'About Os Akhtar | Main Stage Studio', "I'm Os Akhtar. Twenty years building systems that weren't allowed to fail, from TV launches to banking. Now the same standard, for founders.", body)
 
 
 def start():
@@ -1200,7 +1200,7 @@ def start():
         sec('intro', '<p class="label">Start</p><h1 class="d1" style="margin-top:20px;font-size:clamp(48px,8vw,120px)">What do you need?</h1>', 'first')
         + sec('form', form)
     )
-    page('start.html', 'Start a project | Main Stage Studio', 'Tell me what you need. I reply within two working days.', body)
+    page('start.html', 'Start a project | Main Stage Studio', 'Tell me what you need: a brand, a website, content or the system behind them. I reply within two working days, and the first call is free.', body)
 
 
 def legal():
@@ -1253,7 +1253,7 @@ def legal():
            'I aim to keep the site accurate and running, but can\'t promise it will always be available or free of errors. Links to other sites are there to help; I\'m not responsible for what\'s on them.']),
          ('The law',
           [f'These terms are governed by the law of England and Wales.', f'Questions? Write to {mail}.'])],
-        'Terms | Main Stage Studio', 'Terms of use for mainstagestudio.co.uk: prices, the work shown, and how you can use the site.')
+        'Terms | Main Stage Studio', 'Terms of use for mainstagestudio.co.uk: what the prices on the site mean, who owns the work shown, and how you can use and link to the site.')
 
 
 home(); product_pages(); pricing(); how(); work(); puremed(); cases(); about(); start(); legal()
